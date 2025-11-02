@@ -1,0 +1,410 @@
+---
+import { getLangFromUrl, useTranslations, getBasePath } from '@/i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import CTAButton from './CTAButton.astro';
+import Logo from './Logo.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const basePath = getBasePath(lang);
+---
+
+<header id="main-header" class="header-glass">
+  <!-- Animated glow border -->
+  <div class="header-glow"></div>
+
+  <nav class="container mx-auto px-4 md:px-6 py-2 md:py-3">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <div class="logo logo-animate">
+        <a href={`${basePath}/`} class="flex items-center gap-2 group">
+          <Logo variant="gradient" size="sm" class="logo-icon" />
+          <span class="text-lg md:text-xl font-display font-bold gradient-text logo-text">Neofork</span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <ul class="hidden md:flex items-center gap-2">
+        <li><a href="#hero" class="nav-link">{t('nav.home')}</a></li>
+        <li><a href="#services" class="nav-link">{t('nav.services')}</a></li>
+        <li><a href="#case-studies" class="nav-link">{t('nav.case-studies')}</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-4">
+        <LanguageSwitcher />
+        <CTAButton href="https://cal.com/sofianedjerbi+dylan-tamborrino-ctfwil/dynamic?user=sofianedjerbi%2Bdylan-tamborrino-ctfwil&overlayCalendar=true&layout=week_view&date=2025-11-05" size="sm" class="hidden md:inline-flex cta-glow" target="_blank" rel="noopener noreferrer">
+          {t('nav.contact')}
+        </CTAButton>
+
+        <!-- Mobile menu button -->
+        <button
+          id="mobile-menu-button"
+          class="md:hidden p-2 text-text-primary hover:text-accent-cyan transition-all duration-300 hamburger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <div class="hamburger-lines">
+            <span class="line line-1"></span>
+            <span class="line line-2"></span>
+            <span class="line line-3"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="mobile-menu">
+      <ul class="space-y-2 mt-6">
+        <li class="mobile-menu-item" style="animation-delay: 0.05s"><a href="#hero" class="mobile-nav-link">{t('nav.home')}</a></li>
+        <li class="mobile-menu-item" style="animation-delay: 0.1s"><a href="#services" class="mobile-nav-link">{t('nav.services')}</a></li>
+        <li class="mobile-menu-item" style="animation-delay: 0.15s"><a href="#case-studies" class="mobile-nav-link">{t('nav.case-studies')}</a></li>
+        <li class="mobile-menu-item mobile-menu-cta" style="animation-delay: 0.2s">
+          <a href="https://cal.com/sofianedjerbi+dylan-tamborrino-ctfwil/dynamic?user=sofianedjerbi%2Bdylan-tamborrino-ctfwil&overlayCalendar=true&layout=week_view&date=2025-11-05" target="_blank" rel="noopener noreferrer" class="mobile-nav-link-cta">{t('nav.contact')}</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Header scroll effect
+  const header = document.getElementById('main-header');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+
+    if (currentScroll > 50) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+
+    lastScroll = currentScroll;
+  }, { passive: true });
+
+  // Mobile menu toggle with animation
+  const menuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  menuButton?.addEventListener('click', () => {
+    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', (!isExpanded).toString());
+
+    if (isExpanded) {
+      mobileMenu?.classList.remove('open');
+      menuButton.classList.remove('open');
+    } else {
+      mobileMenu?.classList.add('open');
+      menuButton.classList.add('open');
+    }
+  });
+
+  // Close mobile menu on navigation
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuButton?.setAttribute('aria-expanded', 'false');
+      menuButton?.classList.remove('open');
+    });
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!menuButton?.contains(e.target as Node) && !mobileMenu?.contains(e.target as Node)) {
+      mobileMenu?.classList.remove('open');
+      menuButton?.setAttribute('aria-expanded', 'false');
+      menuButton?.classList.remove('open');
+    }
+  });
+</script>
+
+<style>
+  /* Header glass morphism with scroll effect */
+  .header-glass {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: rgba(10, 10, 11, 0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    /* WebView fix - complete set */
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
+  }
+
+  .header-glass.scrolled {
+    background: rgba(10, 10, 11, 0.95);
+    backdrop-filter: blur(30px);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3),
+                0 0 80px rgba(34, 211, 238, 0.1);
+  }
+
+  /* Animated glow border */
+  .header-glow {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(34, 211, 238, 0.6) 25%,
+      rgba(167, 139, 250, 0.6) 50%,
+      rgba(34, 211, 238, 0.6) 75%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: glowSlide 8s linear infinite;
+    opacity: 0.5;
+    will-change: background-position;
+    /* WebView fix - complete set */
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
+  }
+
+  .header-glass.scrolled .header-glow {
+    opacity: 0.8;
+  }
+
+  @keyframes glowSlide {
+    0% {
+      background-position: 0% 0%;
+    }
+    100% {
+      background-position: 200% 0%;
+    }
+  }
+
+  /* Logo animations */
+  .logo-animate {
+    animation: logoFadeIn 0.8s ease-out;
+  }
+
+  @keyframes logoFadeIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .logo-icon {
+    transition: all 0.3s ease;
+  }
+
+  .logo:hover .logo-icon {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.6));
+  }
+
+  .logo-text {
+    transition: all 0.3s ease;
+    background: linear-gradient(90deg, #22D3EE, #A78BFA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo:hover .logo-text {
+    filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.4));
+  }
+
+  /* Navigation links with pill hover effect */
+  .nav-link {
+    position: relative;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    color: rgba(148, 163, 184, 0.9);
+    font-weight: 500;
+    border-radius: 9999px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+  }
+
+  .nav-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(167, 139, 250, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  .nav-link:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: translateY(-2px);
+  }
+
+  .nav-link:hover::before {
+    opacity: 1;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #22D3EE, #A78BFA);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+  }
+
+  .nav-link:hover::after {
+    width: 80%;
+  }
+
+  /* CTA Button glow effect */
+  .cta-glow {
+    animation: ctaPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes ctaPulse {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.5),
+                  0 0 60px rgba(34, 211, 238, 0.2);
+    }
+  }
+
+  /* Animated hamburger */
+  .hamburger-lines {
+    width: 24px;
+    height: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+  }
+
+  .hamburger.open .line-1 {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .hamburger.open .line-2 {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .hamburger.open .line-3 {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* Mobile menu animations */
+  .mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .mobile-menu.open {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 1rem;
+    padding-bottom: 1rem;
+    border-top: 1px solid rgba(34, 211, 238, 0.2);
+    padding-top: 1rem;
+  }
+
+  .mobile-menu-item {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  .mobile-menu.open .mobile-menu-item {
+    animation: slideInLeft 0.4s ease-out forwards;
+  }
+
+  @keyframes slideInLeft {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: rgba(148, 163, 184, 0.9);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+  }
+
+  .mobile-nav-link:hover {
+    background: rgba(34, 211, 238, 0.1);
+    color: rgba(255, 255, 255, 1);
+    transform: translateX(8px);
+  }
+
+  .mobile-nav-link-cta {
+    display: block;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(167, 139, 250, 0.2));
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    color: rgba(34, 211, 238, 1);
+    text-decoration: none;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-nav-link-cta:hover {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.3), rgba(167, 139, 250, 0.3));
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link,
+    .nav-link::after,
+    .header-glass,
+    .logo-icon,
+    .logo-text,
+    .line,
+    .mobile-menu,
+    .mobile-nav-link,
+    .cta-glow {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

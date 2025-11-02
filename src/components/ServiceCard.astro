@@ -1,0 +1,281 @@
+---
+/**
+ * Service Card Component
+ * Glass-morphic card with hover effects and gradient accents
+ */
+
+interface Props {
+  title: string;
+  description: string;
+  icon?: string;
+  deliverables?: string[];
+  theme?: 'orange' | 'cyan' | 'green' | 'purple';
+  class?: string;
+}
+
+const { title, description, icon, deliverables = [], theme = 'cyan', class: className = '' } = Astro.props;
+---
+
+<article class:list={['service-card glass-card group', `theme-${theme}`, className]}>
+  <div class="block p-8 h-full">
+    {icon && (
+      <div class="mb-6 w-14 h-14 rounded-lg flex items-center justify-center service-icon">
+        <span set:html={icon} />
+      </div>
+    )}
+
+    <h3 class="text-2xl font-bold mb-3 transition-all duration-300">
+      {title}
+    </h3>
+
+    <p class="text-text-secondary mb-6 leading-relaxed">
+      {description}
+    </p>
+
+    {deliverables.length > 0 && (
+      <ul class="space-y-2">
+        {deliverables.slice(0, 3).map((item) => (
+          <li class="flex items-start gap-2 text-sm text-text-secondary">
+            <span class="text-accent-cyan mt-1">→</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</article>
+
+<style>
+  .service-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .service-card:hover::before {
+    opacity: 1;
+  }
+
+  .service-card:hover::after {
+    opacity: 1;
+  }
+
+  .service-icon {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .service-icon::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 12px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .service-card:hover .service-icon {
+    transform: translateY(-4px);
+  }
+
+  .service-card:hover .service-icon::before {
+    opacity: 1;
+  }
+
+  .service-icon svg {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+
+  .service-card:hover .service-icon svg {
+    transform: scale(1.15) rotate(5deg);
+  }
+
+  /* Orange Theme - DevOps */
+  .theme-orange .service-icon {
+    background: linear-gradient(135deg, rgba(251, 146, 60, 0.15), rgba(249, 115, 22, 0.25));
+    box-shadow: 0 0 20px rgba(251, 146, 60, 0.2);
+  }
+
+  .theme-orange::before {
+    background: linear-gradient(90deg, #fb923c, #f97316, #ea580c);
+  }
+
+  .theme-orange::after {
+    background: radial-gradient(circle at 50% 0%, rgba(251, 146, 60, 0.12), transparent 70%);
+  }
+
+  .theme-orange .service-icon svg {
+    color: #fb923c;
+    filter: drop-shadow(0 0 12px rgba(251, 146, 60, 0.5));
+  }
+
+  .theme-orange:hover .service-icon svg {
+    color: #f97316;
+    filter: drop-shadow(0 0 16px rgba(249, 115, 22, 0.7));
+  }
+
+  .theme-orange .service-icon::before {
+    background: radial-gradient(circle, rgba(251, 146, 60, 0.3), transparent);
+    animation: pulse-orange 2.5s ease-in-out infinite;
+  }
+
+  .theme-orange:hover {
+    box-shadow: 0 8px 32px rgba(251, 146, 60, 0.15);
+  }
+
+  @keyframes pulse-orange {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; }
+    50% { transform: scale(1.15) rotate(180deg); opacity: 0.9; }
+  }
+
+  /* Cyan Theme - Cloud Architecture */
+  .theme-cyan .service-icon {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(6, 182, 212, 0.25));
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
+  }
+
+  .theme-cyan::before {
+    background: linear-gradient(90deg, #67e8f9, #22D3EE, #06b6d4);
+  }
+
+  .theme-cyan::after {
+    background: radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.15), transparent 70%);
+  }
+
+  .theme-cyan .service-icon svg {
+    color: #22D3EE;
+    filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.6));
+  }
+
+  .theme-cyan:hover .service-icon svg {
+    color: #06b6d4;
+    filter: drop-shadow(0 0 20px rgba(6, 182, 212, 0.8));
+  }
+
+  .theme-cyan .service-icon::before {
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.35), transparent);
+    animation: pulse-cyan 3s ease-in-out infinite;
+  }
+
+  .theme-cyan:hover {
+    box-shadow: 0 10px 40px rgba(34, 211, 238, 0.2);
+  }
+
+  @keyframes pulse-cyan {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    33% { transform: scale(1.2); opacity: 0.7; }
+    66% { transform: scale(0.95); opacity: 0.5; }
+  }
+
+  /* Green Theme - FinOps */
+  .theme-green .service-icon {
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.15), rgba(34, 197, 94, 0.25));
+    box-shadow: 0 0 22px rgba(74, 222, 128, 0.3);
+  }
+
+  .theme-green::before {
+    background: linear-gradient(90deg, #86efac, #4ade80, #22c55e, #16a34a);
+  }
+
+  .theme-green::after {
+    background: radial-gradient(circle at 50% 0%, rgba(74, 222, 128, 0.14), transparent 70%);
+  }
+
+  .theme-green .service-icon svg {
+    color: #4ade80;
+    filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.5));
+  }
+
+  .theme-green:hover .service-icon svg {
+    color: #22c55e;
+    filter: drop-shadow(0 0 18px rgba(34, 197, 94, 0.75));
+  }
+
+  .theme-green .service-icon::before {
+    background: radial-gradient(circle, rgba(74, 222, 128, 0.4), transparent);
+    animation: pulse-green 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .theme-green:hover {
+    box-shadow: 0 12px 36px rgba(74, 222, 128, 0.18);
+  }
+
+  @keyframes pulse-green {
+    0% { transform: scale(1); opacity: 0.6; }
+    25% { transform: scale(1.05); opacity: 0.8; }
+    50% { transform: scale(1.12); opacity: 0.5; }
+    75% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 0.6; }
+  }
+
+  /* Purple Theme - Security */
+  .theme-purple .service-icon {
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(139, 92, 246, 0.25));
+    box-shadow: 0 0 28px rgba(167, 139, 250, 0.35);
+  }
+
+  .theme-purple::before {
+    background: linear-gradient(90deg, #c4b5fd, #a78bfa, #8b5cf6, #7c3aed);
+  }
+
+  .theme-purple::after {
+    background: radial-gradient(circle at 50% 0%, rgba(167, 139, 250, 0.18), rgba(139, 92, 246, 0.08) 50%, transparent 70%);
+  }
+
+  .theme-purple .service-icon svg {
+    color: #a78bfa;
+    filter: drop-shadow(0 0 16px rgba(167, 139, 250, 0.7));
+  }
+
+  .theme-purple:hover .service-icon svg {
+    color: #8b5cf6;
+    filter: drop-shadow(0 0 24px rgba(139, 92, 246, 0.9));
+  }
+
+  .theme-purple .service-icon::before {
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.45), rgba(139, 92, 246, 0.2) 40%, transparent);
+    animation: pulse-purple 1.8s ease-in-out infinite;
+  }
+
+  .theme-purple:hover {
+    box-shadow: 0 14px 44px rgba(167, 139, 250, 0.25);
+  }
+
+  @keyframes pulse-purple {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    20% { transform: scale(1.08); opacity: 0.85; }
+    40% { transform: scale(1.15); opacity: 0.6; }
+    60% { transform: scale(1.08); opacity: 0.85; }
+    80% { transform: scale(1); opacity: 0.7; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-card,
+    .service-card *,
+    .service-icon::before {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+title: "Production Kubernetes on Hetzner"
+client: "European SaaS Startup"
+industry: "SaaS"
+lang: "en"
+problem: "The client needed a cost-effective Kubernetes infrastructure with enterprise-grade best practices, but without the high AWS/GCP price tag."
+approach: "We designed and deployed a fully automated, highly available Kubernetes cluster on Hetzner Cloud with GitOps workflows, security hardening, and comprehensive monitoring."
+impact: "We achieved 99.95% uptime, reduced cloud costs by 65% compared to AWS, and implemented security best practices that exceed industry standards."
+metrics:
+  - label: Infrastructure Cost Reduction
+    value: -65%
+    change: vs AWS equivalent
+  - label: Cluster Uptime
+    value: 99.95%
+    change: production SLA
+  - label: Deployment Frequency
+    value: 50+/day
+    change: fully automated
+  - label: Recovery Time
+    value: "&lt;2min"
+    change: automated failover
+technologies:
+  - Kubernetes
+  - Hetzner Cloud
+  - Terraform
+  - ArgoCD
+  - Cilium
+  - Cert-Manager
+  - Prometheus
+  - Loki
+  - Velero
+services:
+  - DevOps
+  - Cloud Architecture
+  - Security
+duration: 8 weeks
+teamSize: 2 engineers
+publishedAt: 2024-03-15
+featured: true
+---
+
+## The Challenge
+
+Our client wanted enterprise-grade Kubernetes infrastructure but needed to control costs. Traditional cloud providers would have cost 3x more for their workload. They needed:
+
+- **High Availability**: Multi-zone redundancy with automated failover
+- **Security Hardening**: CIS benchmarks, network policies, secrets management
+- **GitOps Workflows**: Everything as code, auditable, reproducible
+- **Cost Efficiency**: Match their budget without compromising on quality
+
+## Our Approach
+
+We built a production-ready Kubernetes platform on Hetzner Cloud following cloud-native best practices:
+
+### Infrastructure Layer
+- **Terraform IaC**: Fully automated cluster provisioning with version control
+- **Multi-zone HA**: Distributed control plane across availability zones
+- **Private Networking**: Isolated VPC with strict firewall rules
+- **Load Balancing**: Cloud load balancers for ingress with automatic failover
+
+### Kubernetes Best Practices
+- **CNI with Cilium**: Network policies, observability, and security
+- **GitOps with ArgoCD**: Declarative application deployment and sync
+- **Cert-Manager**: Automated TLS certificate management with Let's Encrypt
+- **Pod Security Standards**: Enforced restricted policies cluster-wide
+- **Resource Quotas**: Namespace isolation with CPU/memory limits
+
+### Security Hardening
+- **RBAC**: Least privilege access control for all users and services
+- **Secrets Management**: External Secrets Operator with HashiCorp Vault
+- **Image Scanning**: Trivy scanning in CI/CD pipeline
+- **Network Policies**: Zero-trust networking between workloads
+- **Audit Logging**: Complete audit trail for compliance
+
+### Observability Stack
+- **Prometheus & Grafana**: Metrics, alerts, and dashboards
+- **Loki**: Centralized logging with long-term retention
+- **OpenTelemetry**: Distributed tracing for microservices
+- **Uptime Monitoring**: External monitoring with PagerDuty integration
+
+### Disaster Recovery
+- **Velero**: Automated daily backups to S3-compatible storage
+- **ETCD Snapshots**: Encrypted control plane backups
+- **Runbooks**: Documented recovery procedures
+- **DR Testing**: Quarterly disaster recovery drills
+
+## The Impact
+
+**Cost Savings**: 65% reduction compared to equivalent AWS infrastructure
+- Hetzner's competitive pricing without compromising capabilities
+- Right-sized instances based on actual usage patterns
+- Reserved capacity for predictable workloads
+
+**Reliability**: 99.95% uptime achieved in first 6 months
+- Automated health checks and self-healing
+- Multi-zone redundancy with automatic failover
+- Zero unplanned downtime incidents
+
+**Developer Velocity**: From idea to production in minutes
+- GitOps enables self-service deployments
+- Preview environments for every PR
+- Rollback in seconds with ArgoCD
+
+**Security Posture**: Exceeding industry standards
+- Passing CIS Kubernetes benchmarks
+- Automated vulnerability scanning
+- Compliance-ready audit logs
+
+## What the Client Said
+
+> "We needed enterprise Kubernetes without the enterprise price tag. Neofork delivered a platform that's more robust than what we had on AWS, at a fraction of the cost. The team's expertise in Kubernetes best practices was invaluable."
+> — Engineering Lead

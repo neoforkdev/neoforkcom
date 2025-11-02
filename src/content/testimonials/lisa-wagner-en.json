@@ -1,0 +1,11 @@
+{
+  "name": "L.W.",
+  "role": "DevOps Lead",
+  "company": "E-commerce Platform",
+  "avatar": "/avatars/lisa-wagner.svg",
+  "lang": "en",
+  "quote": "Kubernetes seemed overwhelming but they handled the setup. Running smooth for months and deploys are way less stressful.",
+  "rating": 5,
+  "featured": true,
+  "order": 3
+}

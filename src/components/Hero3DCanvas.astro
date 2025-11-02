@@ -1,0 +1,1299 @@
+---
+/**
+ * Hero3DCanvas Component
+ * Floating code snippets with parallax and animations
+ */
+
+const codeSnippets = [
+  {
+    type: 'terraform',
+    title: 'terraform plan',
+    content: `# module.vpc.aws_vpc.main will be created
++ resource "aws_vpc" "main" {
+    + cidr_block = "10.0.0.0/16"
+    + enable_dns_hostnames = true
+    + id = (known after apply)
+  }
+
+Plan: 47 to add, 0 to change, 0 to destroy.`,
+    layer: 2,
+    position: { top: '12%', left: '6%' },
+    featured: false
+  },
+  {
+    type: 'kubectl',
+    title: 'kubectl get pods',
+    content: `NAME                           READY   STATUS    RESTARTS
+nginx-deployment-8d545         2/2     Running   0
+redis-cache-7d8f9              1/1     Running   0
+api-gateway-5c7b4              2/2     Running   1`,
+    layer: 1,
+    position: { top: '55%', right: '5%' },
+    featured: true
+  },
+  {
+    type: 'k9s',
+    title: 'k9s - pods',
+    content: `● Pods(all)[12]
+NAMESPACE   NAME                    PF READY  STATUS
+prod        app-server-a7x2         ●  2/2    Running
+prod        worker-queue-9k4m       ●  1/1    Running
+staging     test-runner-3j8s        ●  1/1    Pending`,
+    layer: 3,
+    position: { top: '18%', right: '15%' },
+    featured: false
+  },
+  {
+    type: 'docker',
+    title: 'docker build',
+    content: `Step 4/8 : RUN npm install
+ ---> Running in a1b2c3d4e5f6
+added 847 packages in 12.3s
+ ---> 9f8e7d6c5b4a
+Successfully built 9f8e7d6c5b4a`,
+    layer: 2,
+    position: { top: '42%', left: '3%' },
+    featured: false
+  },
+  {
+    type: 'yaml',
+    title: 'deployment.yaml',
+    content: `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx`,
+    layer: 1,
+    position: { top: '72%', left: '10%' },
+    featured: false
+  },
+  {
+    type: 'helm',
+    title: 'helm install',
+    content: `NAME: my-release
+LAST DEPLOYED: Mon Nov 2 16:45:32 2025
+NAMESPACE: production
+STATUS: deployed
+REVISION: 1`,
+    layer: 3,
+    position: { top: '68%', left: '35%' },
+    featured: false
+  },
+  {
+    type: 'kubectl',
+    title: 'kubectl logs',
+    content: `[2025-11-02 16:45:32] INFO: Server started
+[2025-11-02 16:45:33] INFO: Connected to Redis
+[2025-11-02 16:45:34] INFO: Listening on :8080`,
+    layer: 2,
+    position: { top: '76%', right: '8%' },
+    featured: false
+  },
+  {
+    type: 'terraform',
+    title: 'terraform apply',
+    content: `Apply complete! Resources: 47 added, 0 changed
+aws_vpc.main: Creation complete after 3s
+aws_subnet.private: Creation complete after 2s`,
+    layer: 3,
+    position: { top: '25%', right: '22%' },
+    featured: false
+  }
+];
+---
+
+<div id="hero-canvas-container" class="absolute inset-0 overflow-hidden">
+  <!-- Vibrant gradient mesh background -->
+  <div class="gradient-mesh">
+    <div class="mesh-gradient"></div>
+  </div>
+
+  <!-- Mobile-only: Ambient Background Orbs (layered depth effect) -->
+  <div class="mobile-ambient-orbs">
+    {Array.from({ length: 4 }).map((_, i) => (
+      <div
+        class="ambient-orb"
+        style={`
+          left: ${[15, 70, 40, 85][i]}%;
+          top: ${[25, 60, 75, 40][i]}%;
+          animation-delay: ${i * 2}s;
+          animation-duration: ${8 + i * 3}s;
+        `}
+      ></div>
+    ))}
+  </div>
+
+  <!-- Mobile-only: Light Rays from Orbs -->
+  <div class="mobile-light-rays">
+    {Array.from({ length: 6 }).map((_, i) => (
+      <div
+        class="light-ray"
+        style={`
+          left: ${Math.random() * 100}%;
+          animation-delay: ${i * 1.5}s;
+          animation-duration: ${10 + i * 2}s;
+          opacity: ${0.03 + Math.random() * 0.02};
+        `}
+      ></div>
+    ))}
+  </div>
+
+  <!-- Floating particles -->
+  <div class="particles-container">
+    {Array.from({ length: 20 }).map((_, i) => (
+      <div
+        class={`particle ${i >= 10 ? 'mobile-hidden' : ''}`}
+        style={`
+          left: ${Math.random() * 100}%;
+          animation-delay: ${i * 0.3}s;
+          animation-duration: ${15 + Math.random() * 10}s;
+        `}
+      ></div>
+    ))}
+  </div>
+
+  <!-- Mobile-only: Extra flowing particle streams -->
+  <div class="mobile-particle-streams">
+    {Array.from({ length: 15 }).map((_, i) => (
+      <div
+        class="stream-particle"
+        style={`
+          left: ${Math.random() * 100}%;
+          animation-delay: ${i * 0.8}s;
+          animation-duration: ${12 + Math.random() * 8}s;
+        `}
+      ></div>
+    ))}
+  </div>
+
+  <!-- Mobile-only: Particle Connections (subtle constellation effect) -->
+  <svg class="mobile-particle-connections" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="connectionGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:rgba(34, 211, 238, 0.15);stop-opacity:1" />
+        <stop offset="50%" style="stop-color:rgba(167, 139, 250, 0.15);stop-opacity:1" />
+        <stop offset="100%" style="stop-color:rgba(34, 211, 238, 0.15);stop-opacity:1" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Code snippets layer -->
+  <div class="code-background" data-parallax-container>
+    {codeSnippets.map((snippet, index) => (
+      <div
+        class={`code-snippet layer-${snippet.layer} ${snippet.featured ? 'featured' : ''}`}
+        data-layer={snippet.layer}
+        style={`
+          ${snippet.position.top ? `top: ${snippet.position.top};` : ''}
+          ${snippet.position.left ? `left: ${snippet.position.left};` : ''}
+          ${snippet.position.right ? `right: ${snippet.position.right};` : ''}
+          animation-delay: ${index * 0.4}s;
+        `}
+      >
+        <div class="snippet-header">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="snippet-title">{snippet.title}</div>
+        </div>
+        <pre class={`snippet-content ${snippet.type}`}><code>{snippet.content}</code></pre>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  // Detect mobile for performance optimization
+  const isMobile = window.innerWidth <= 768;
+  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Detect embedded browser (WebView) - often causes rendering issues
+  const isEmbeddedBrowser = (() => {
+    const ua = navigator.userAgent || '';
+    // Check for common WebView indicators
+    return (ua.includes('wv') || ua.includes('WebView') ||
+            (ua.includes('Android') && !ua.includes('Chrome')) ||
+            (ua.includes('iPhone') && !ua.includes('Safari')));
+  })();
+
+  // Disable heavy animations in embedded browsers to prevent artifacts
+  if (isEmbeddedBrowser) {
+    document.documentElement.classList.add('webview-mode');
+  }
+
+  // DESKTOP ONLY: Dynamic parallax scroll + mouse movement effect
+  if (!isMobile && !prefersReducedMotion) {
+    let ticking = false;
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+
+    function updateParallax() {
+      const scrolled = window.scrollY;
+      const snippets = document.querySelectorAll('.code-snippet');
+
+      // Smooth mouse movement interpolation
+      mouseX += (targetMouseX - mouseX) * 0.05;
+      mouseY += (targetMouseY - mouseY) * 0.05;
+
+      // Animate code snippets
+      snippets.forEach((snippet) => {
+        const layer = parseInt((snippet as HTMLElement).dataset.layer || '1');
+
+        // Rellax-inspired scroll parallax with dramatic speed differences
+        const desktopSpeeds = {
+          1: -3,  // Slow, subtle
+          2: -6,  // Medium dramatic
+          3: -8   // Very dramatic
+        };
+
+        const speed = desktopSpeeds[layer as keyof typeof desktopSpeeds] || -3;
+        const yPos = scrolled * speed * 0.1;
+
+        // Mouse parallax
+        const mouseParallaxStrength = layer * 20;
+        const xOffset = (mouseX - 0.5) * mouseParallaxStrength;
+        const yOffset = (mouseY - 0.5) * mouseParallaxStrength;
+
+        // Apply both scroll and mouse parallax with rotation for extra depth
+        const rotation = (mouseX - 0.5) * layer * 2;
+
+        (snippet as HTMLElement).style.transform =
+          `translate3d(${xOffset}px, ${yPos + yOffset}px, 0) rotate(${rotation}deg)`;
+      });
+
+      ticking = false;
+    }
+
+    function requestTick() {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }
+
+    function handleMouseMove(e: MouseEvent) {
+      targetMouseX = e.clientX / window.innerWidth;
+      targetMouseY = e.clientY / window.innerHeight;
+      requestTick();
+    }
+
+    window.addEventListener('scroll', requestTick, { passive: true });
+
+    // Only add mouse parallax on non-touch devices
+    if (!isTouchDevice) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    }
+
+    // Continuous animation loop for smooth interpolation
+    function animate() {
+      updateParallax();
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Cleanup
+    window.addEventListener('beforeunload', () => {
+      window.removeEventListener('scroll', requestTick);
+      if (!isTouchDevice) {
+        window.removeEventListener('mousemove', handleMouseMove);
+      }
+    });
+  }
+</script>
+
+<style>
+  #hero-canvas-container {
+    pointer-events: none;
+    z-index: 0;
+    /* Optimize rendering performance */
+    contain: layout style paint;
+    content-visibility: auto;
+    /* WebView fix */
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
+  }
+
+  .code-background {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* WebView fix */
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .code-snippet {
+    position: absolute;
+    background: rgba(15, 15, 20, 0.75);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    border-radius: 12px;
+    padding: 0;
+    max-width: 380px;
+    opacity: 0;
+    animation: fadeInFloat 1s ease-out forwards;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5),
+                0 0 80px rgba(34, 211, 238, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    /* WebView fix */
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* Featured Hero Snippet - The Focal Point */
+  .code-snippet.featured {
+    max-width: 480px;
+    background: rgba(10, 10, 11, 0.6);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(34, 211, 238, 0.4);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      0 0 100px rgba(34, 211, 238, 0.3),
+      0 0 200px rgba(34, 211, 238, 0.15),
+      inset 0 0 80px rgba(34, 211, 238, 0.05);
+    animation: fadeInFloat 1s ease-out forwards, featuredPulse 4s ease-in-out infinite;
+  }
+
+  .code-snippet.featured .snippet-header {
+    background: rgba(34, 211, 238, 0.1);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.3);
+  }
+
+  .code-snippet.featured .snippet-title {
+    color: rgba(34, 211, 238, 0.9);
+    font-weight: 600;
+  }
+
+  .code-snippet.featured .snippet-content {
+    color: rgba(226, 232, 240, 0.9);
+    font-size: 12px;
+  }
+
+  @keyframes featuredPulse {
+    0%, 100% {
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(34, 211, 238, 0.3),
+        0 0 200px rgba(34, 211, 238, 0.15),
+        inset 0 0 80px rgba(34, 211, 238, 0.05);
+    }
+    50% {
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 120px rgba(34, 211, 238, 0.4),
+        0 0 240px rgba(34, 211, 238, 0.2),
+        inset 0 0 100px rgba(34, 211, 238, 0.08);
+    }
+  }
+
+  .snippet-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(10, 10, 15, 0.6);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.12);
+    border-radius: 8px 8px 0 0;
+  }
+
+  .terminal-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot.red { background: #ff5f56; }
+  .dot.yellow { background: #ffbd2e; }
+  .dot.green { background: #27c93f; }
+
+  .snippet-title {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: rgba(167, 139, 250, 0.65);
+    letter-spacing: 0.5px;
+  }
+
+  .snippet-content {
+    margin: 0;
+    padding: 16px;
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgba(226, 232, 240, 0.7);
+    overflow: hidden;
+    max-height: 200px;
+  }
+
+  /* Syntax highlighting for different types - more visible */
+  .snippet-content.terraform {
+    color: rgba(167, 139, 250, 0.75);
+  }
+
+  .snippet-content.terraform::first-line {
+    color: rgba(34, 211, 238, 0.85);
+  }
+
+  .snippet-content.kubectl,
+  .snippet-content.k9s {
+    color: rgba(34, 211, 238, 0.75);
+  }
+
+  .snippet-content.yaml {
+    color: rgba(167, 139, 250, 0.75);
+  }
+
+  .snippet-content.docker {
+    color: rgba(74, 222, 128, 0.75);
+  }
+
+  .snippet-content.helm {
+    color: rgba(34, 211, 238, 0.75);
+  }
+
+  /* Featured snippet has brighter colors */
+  .featured .snippet-content.kubectl {
+    color: rgba(34, 211, 238, 0.9);
+  }
+
+  /* Layer-based styling for depth */
+  .layer-1 {
+    opacity: 0;
+    animation: fadeInFloat 1.2s ease-out forwards;
+  }
+
+  .layer-2 {
+    opacity: 0;
+    animation: fadeInFloat 1.2s ease-out forwards;
+    filter: blur(1px);
+  }
+
+  .layer-3 {
+    opacity: 0;
+    animation: fadeInFloat 1.2s ease-out forwards;
+    filter: blur(2px);
+  }
+
+  /* Animations */
+  @keyframes fadeInFloat {
+    0% {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Featured snippet fades in brighter */
+  .code-snippet.featured {
+    animation: fadeInFloatFeatured 1.2s ease-out forwards,
+               float 20s ease-in-out infinite 1.2s,
+               featuredPulse 4s ease-in-out infinite 1.2s;
+  }
+
+  @keyframes fadeInFloatFeatured {
+    0% {
+      opacity: 0;
+      transform: translateY(40px) scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Floating animation - more dynamic */
+  .code-snippet {
+    animation: fadeInFloat 1.2s ease-out forwards, float 25s ease-in-out infinite;
+    transition: transform 0.1s ease-out;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) translateX(0px) rotate(0deg) scale(1);
+    }
+    15% {
+      transform: translateY(-20px) translateX(15px) rotate(1deg) scale(1.02);
+    }
+    30% {
+      transform: translateY(-10px) translateX(-10px) rotate(-0.5deg) scale(0.98);
+    }
+    45% {
+      transform: translateY(-25px) translateX(8px) rotate(0.8deg) scale(1.01);
+    }
+    60% {
+      transform: translateY(-5px) translateX(-15px) rotate(-1deg) scale(0.99);
+    }
+    75% {
+      transform: translateY(-18px) translateX(12px) rotate(0.6deg) scale(1.01);
+    }
+    90% {
+      transform: translateY(-8px) translateX(-5px) rotate(-0.3deg) scale(1);
+    }
+  }
+
+  .layer-1 {
+    animation-duration: 20s;
+  }
+
+  .layer-2 {
+    animation-duration: 28s;
+    animation-delay: 0.5s;
+  }
+
+  .layer-3 {
+    animation-duration: 35s;
+    animation-delay: 1s;
+  }
+
+  /* Pulse glow effect on borders - very subtle */
+  @keyframes borderPulse {
+    0%, 100% {
+      border-color: rgba(34, 211, 238, 0.06);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+      border-color: rgba(34, 211, 238, 0.12);
+      box-shadow: 0 8px 32px rgba(34, 211, 238, 0.05);
+    }
+  }
+
+  .code-snippet {
+    animation: fadeInFloat 1.2s ease-out forwards,
+               float 20s ease-in-out infinite,
+               borderPulse 8s ease-in-out infinite;
+  }
+
+  /* Mobile animation optimizations - simpler animations for better performance */
+  @media (max-width: 768px) {
+    /* Reduce float animation complexity on mobile */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .code-snippet {
+      animation: fadeInFloat 1s ease-out forwards, float 20s ease-in-out infinite !important;
+    }
+
+    .code-snippet.featured {
+      animation: fadeInFloatFeatured 1s ease-out forwards, float 18s ease-in-out infinite, featuredPulse 4s ease-in-out infinite !important;
+    }
+
+    /* Reduce blur on layers for mobile performance */
+    .layer-2 {
+      filter: blur(0.5px);
+    }
+
+    .layer-3 {
+      filter: blur(1px);
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .code-snippet {
+      animation: fadeInFloat 0.5s ease-out forwards !important;
+    }
+
+    @keyframes fadeInFloat {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+
+  /* ===== MOBILE RESPONSIVE DESIGN ===== */
+
+  /* Tablet and below - Major optimizations */
+  @media (max-width: 1024px) {
+    /* Reduce gradient mesh intensity */
+    .mesh-gradient {
+      inset: -30%;
+      filter: blur(50px);
+      background:
+        radial-gradient(circle at 20% 30%, rgba(34, 211, 238, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(167, 139, 250, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 60% 70%, rgba(34, 211, 238, 0.2) 0%, transparent 35%);
+    }
+
+    .code-snippet {
+      max-width: 320px;
+    }
+
+    .code-snippet.featured {
+      max-width: 380px;
+    }
+  }
+
+  /* Mobile - BEAUTIFUL AMBIENT BACKGROUND */
+  @media (max-width: 768px) {
+    /* Hide ALL code snippets on mobile - too cluttered */
+    .code-snippet {
+      display: none !important;
+    }
+
+    /* Beautiful gradient mesh - vibrant but not overwhelming */
+    .mesh-gradient {
+      inset: 0;
+      filter: blur(70px);
+      opacity: 0.7 !important;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(34, 211, 238, 0.18) 0%, transparent 65%),
+        radial-gradient(circle at 30% 60%, rgba(167, 139, 250, 0.15) 0%, transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(34, 211, 238, 0.12) 0%, transparent 65%);
+      /* Disable movement animation on mobile to prevent jumping */
+      animation: meshFadeIn 2s ease-out forwards;
+    }
+  }
+
+  /* Small mobile - even cleaner */
+  @media (max-width: 480px) {
+    .mesh-gradient {
+      filter: blur(50px);
+      opacity: 0.5 !important;
+    }
+
+    /* Hide half the particles */
+    .mobile-hidden {
+      display: none !important;
+    }
+  }
+
+  /* Extra small devices - still beautiful */
+  @media (max-width: 375px) {
+    .mesh-gradient {
+      filter: blur(55px);
+      opacity: 0.6 !important;
+    }
+
+    /* Hide most particles */
+    .particle:nth-child(n+6) {
+      display: none !important;
+    }
+
+    .particle {
+      opacity: 0.45 !important;
+      width: 2.5px;
+      height: 2.5px;
+    }
+
+    .particle:nth-child(3n) {
+      width: 3.5px;
+      height: 3.5px;
+    }
+  }
+
+  /* Vibrant Gradient Mesh Background */
+  .gradient-mesh {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, rgba(10, 10, 11, 0.9) 0%, rgba(10, 10, 11, 1) 100%);
+    /* WebView fix */
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
+  }
+
+  .mesh-gradient {
+    position: absolute;
+    inset: -50%;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(34, 211, 238, 0.4) 0%, transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(167, 139, 250, 0.35) 0%, transparent 40%),
+      radial-gradient(circle at 60% 70%, rgba(34, 211, 238, 0.3) 0%, transparent 35%),
+      radial-gradient(circle at 30% 80%, rgba(167, 139, 250, 0.4) 0%, transparent 40%),
+      radial-gradient(circle at 90% 60%, rgba(34, 211, 238, 0.25) 0%, transparent 30%);
+    filter: blur(60px);
+    animation: meshMove 20s ease-in-out infinite;
+    opacity: 0;
+    animation: meshFadeIn 2s ease-out forwards, meshMove 20s ease-in-out infinite 2s;
+    /* Force GPU compositing - WebView fix */
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
+  }
+
+  @keyframes meshFadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes meshMove {
+    0%, 100% {
+      transform: translate(0%, 0%) rotate(0deg) scale(1);
+    }
+    25% {
+      transform: translate(5%, -5%) rotate(2deg) scale(1.05);
+    }
+    50% {
+      transform: translate(-3%, 3%) rotate(-1deg) scale(1.02);
+    }
+    75% {
+      transform: translate(4%, 2%) rotate(1.5deg) scale(1.04);
+    }
+  }
+
+  /* Floating Particles System */
+  .particles-container {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    /* WebView fix */
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    bottom: -20px;
+    width: 3px;
+    height: 3px;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.8) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+    opacity: 0;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+    /* WebView fix */
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .particle:nth-child(odd) {
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.8) 0%, transparent 70%);
+    box-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+  }
+
+  .particle:nth-child(3n) {
+    width: 4px;
+    height: 4px;
+  }
+
+  .particle:nth-child(5n) {
+    width: 2px;
+    height: 2px;
+  }
+
+  @keyframes particleFloat {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(calc(var(--drift, 0) * 50px));
+      opacity: 0;
+    }
+  }
+
+  .particle:nth-child(2n) {
+    --drift: 1;
+  }
+
+  .particle:nth-child(3n) {
+    --drift: -1;
+  }
+
+  .particle:nth-child(4n) {
+    --drift: 0.5;
+  }
+
+  /* ===== MOBILE-ONLY BEAUTIFUL BACKGROUND EFFECTS ===== */
+
+  /* Hide mobile effects on desktop */
+  .mobile-ambient-orbs,
+  .mobile-light-rays,
+  .mobile-particle-streams,
+  .mobile-particle-connections {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    /* Show mobile effects */
+    .mobile-ambient-orbs,
+    .mobile-light-rays,
+    .mobile-particle-streams,
+    .mobile-particle-connections {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      /* WebView fix */
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Ambient Background Orbs - Deep layer */
+    .mobile-ambient-orbs {
+      z-index: -3;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(34, 211, 238, 0.25) 0%,
+        rgba(34, 211, 238, 0.15) 30%,
+        rgba(167, 139, 250, 0.1) 60%,
+        transparent 100%
+      );
+      filter: blur(40px);
+      animation: orbFloat ease-in-out infinite, orbPulse ease-in-out infinite;
+      opacity: 0;
+      animation-fill-mode: forwards;
+      /* WebView fix */
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      perspective: 1000px;
+      -webkit-perspective: 1000px;
+    }
+
+    .ambient-orb:nth-child(1) {
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(
+        circle,
+        rgba(167, 139, 250, 0.3) 0%,
+        rgba(167, 139, 250, 0.18) 30%,
+        rgba(34, 211, 238, 0.12) 60%,
+        transparent 100%
+      );
+    }
+
+    .ambient-orb:nth-child(3) {
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(
+        circle,
+        rgba(34, 211, 238, 0.28) 0%,
+        rgba(167, 139, 250, 0.15) 40%,
+        transparent 100%
+      );
+    }
+
+    @keyframes orbFloat {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.6;
+      }
+      25% {
+        transform: translate(-30px, -40px) scale(1.1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translate(20px, -20px) scale(0.95);
+        opacity: 0.65;
+      }
+      75% {
+        transform: translate(-15px, 30px) scale(1.05);
+        opacity: 0.75;
+      }
+    }
+
+    @keyframes orbPulse {
+      0%, 100% {
+        filter: blur(40px) brightness(1);
+      }
+      50% {
+        filter: blur(50px) brightness(1.2);
+      }
+    }
+
+    /* Light Rays - Ethereal beams */
+    .mobile-light-rays {
+      z-index: -2;
+    }
+
+    .light-ray {
+      position: absolute;
+      top: -50%;
+      width: 2px;
+      height: 150%;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(34, 211, 238, 0.15) 20%,
+        rgba(167, 139, 250, 0.12) 50%,
+        rgba(34, 211, 238, 0.1) 80%,
+        transparent 100%
+      );
+      filter: blur(8px);
+      animation: rayFloat linear infinite;
+      transform-origin: center top;
+      /* WebView fix */
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .light-ray:nth-child(odd) {
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(167, 139, 250, 0.15) 20%,
+        rgba(34, 211, 238, 0.12) 50%,
+        rgba(167, 139, 250, 0.1) 80%,
+        transparent 100%
+      );
+    }
+
+    .light-ray:nth-child(3n) {
+      width: 1px;
+      filter: blur(6px);
+    }
+
+    @keyframes rayFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.3;
+      }
+      25% {
+        opacity: 0.5;
+      }
+      50% {
+        transform: translateY(10vh) rotate(2deg);
+        opacity: 0.4;
+      }
+      75% {
+        opacity: 0.35;
+      }
+    }
+
+    /* Particle Streams - Flowing particles */
+    .mobile-particle-streams {
+      z-index: 0;
+    }
+
+    .stream-particle {
+      position: absolute;
+      bottom: -30px;
+      width: 2px;
+      height: 2px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.9) 0%, transparent 70%);
+      border-radius: 50%;
+      box-shadow:
+        0 0 8px rgba(34, 211, 238, 0.8),
+        0 0 15px rgba(34, 211, 238, 0.4);
+      animation: streamFloat linear infinite;
+      opacity: 0;
+      /* WebView fix */
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .stream-particle:nth-child(odd) {
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.9) 0%, transparent 70%);
+      box-shadow:
+        0 0 8px rgba(167, 139, 250, 0.8),
+        0 0 15px rgba(167, 139, 250, 0.4);
+    }
+
+    .stream-particle:nth-child(2n) {
+      --drift: 0.8;
+    }
+
+    .stream-particle:nth-child(3n) {
+      --drift: -0.8;
+      width: 2.5px;
+      height: 2.5px;
+    }
+
+    .stream-particle:nth-child(4n) {
+      --drift: 0.3;
+    }
+
+    .stream-particle:nth-child(5n) {
+      width: 1.5px;
+      height: 1.5px;
+      --drift: -0.5;
+    }
+
+    @keyframes streamFloat {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.7);
+        opacity: 0;
+      }
+      5% {
+        opacity: 0.6;
+      }
+      50% {
+        opacity: 0.8;
+        transform: translateY(-50vh) translateX(calc(var(--drift, 0) * 20px)) scale(1);
+      }
+      95% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(calc(var(--drift, 0) * 35px)) scale(0.7);
+        opacity: 0;
+      }
+    }
+
+    /* Particle Connections - Constellation effect */
+    .mobile-particle-connections {
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+    }
+
+    .particle-connection {
+      animation: connectionPulse 3s ease-in-out infinite;
+      /* WebView fix */
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    @keyframes connectionPulse {
+      0%, 100% {
+        opacity: 0.15;
+      }
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* Enhanced gradient mesh for mobile depth */
+    .mesh-gradient {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(34, 211, 238, 0.2) 0%, transparent 65%),
+        radial-gradient(circle at 30% 60%, rgba(167, 139, 250, 0.18) 0%, transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(34, 211, 238, 0.15) 0%, transparent 65%),
+        radial-gradient(circle at 85% 30%, rgba(167, 139, 250, 0.12) 0%, transparent 50%);
+    }
+
+    /* Enhance existing particles for mobile */
+    .particle {
+      width: 3px;
+      height: 3px;
+      opacity: 0.5 !important;
+      box-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
+    }
+
+    .particle:nth-child(odd) {
+      box-shadow: 0 0 15px rgba(167, 139, 250, 0.6);
+    }
+
+    .particle:nth-child(3n) {
+      width: 4px;
+      height: 4px;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.7);
+    }
+
+    /* Beautiful particle animation on mobile */
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.4;
+      }
+      50% {
+        opacity: 0.6;
+        transform: translateY(-50vh) translateX(calc(var(--drift, 0) * 15px)) scale(1);
+      }
+      90% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(calc(var(--drift, 0) * 25px)) scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle vignette effect to focus attention */
+    #hero-canvas-container::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse at center,
+        transparent 20%,
+        rgba(10, 10, 11, 0.3) 80%,
+        rgba(10, 10, 11, 0.6) 100%
+      );
+      pointer-events: none;
+      z-index: -1;
+    }
+  }
+
+  /* Ensure snippets stay within bounds */
+  .code-snippet {
+    max-width: min(380px, calc(100vw - 40px));
+  }
+
+  /* Adjust positioning to prevent overflow */
+  .code-snippet[style*="left: 3%"] {
+    left: max(20px, 3%) !important;
+  }
+
+  .code-snippet[style*="right: 5%"] {
+    right: max(20px, 5%) !important;
+  }
+
+  .code-snippet[style*="left: 8%"] {
+    left: max(20px, 8%) !important;
+  }
+
+  .code-snippet[style*="right: 12%"] {
+    right: max(20px, 12%) !important;
+  }
+
+  .code-snippet[style*="right: 15%"] {
+    right: max(20px, 15%) !important;
+  }
+
+  .code-snippet[style*="right: 18%"] {
+    right: max(20px, 18%) !important;
+  }
+
+  .code-snippet[style*="left: 35%"] {
+    left: max(20px, 35%) !important;
+  }
+
+  /* Ensure snippets stay within hero viewport height */
+  .code-snippet[style*="top: 72%"],
+  .code-snippet[style*="top: 62%"] {
+    max-height: 250px;
+  }
+
+  .code-snippet[style*="top: 72%"] .snippet-content,
+  .code-snippet[style*="top: 62%"] .snippet-content {
+    max-height: 180px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mesh-gradient {
+      animation: meshFadeIn 1s ease-out forwards !important;
+    }
+
+    .particle,
+    .stream-particle {
+      animation: none !important;
+      opacity: 0 !important;
+    }
+
+    .code-snippet.featured {
+      animation: fadeInFloatFeatured 0.8s ease-out forwards !important;
+    }
+
+    /* Disable mobile effects animations */
+    .ambient-orb {
+      animation: none !important;
+      opacity: 0 !important;
+    }
+
+    .light-ray {
+      animation: none !important;
+      opacity: 0 !important;
+    }
+
+    .particle-connection {
+      animation: none !important;
+      opacity: 0 !important;
+    }
+  }
+
+  /* WebView Mode: Fix GPU compositing to prevent artifacts */
+  html.webview-mode #hero-canvas-container,
+  html.webview-mode .gradient-mesh,
+  html.webview-mode .mesh-gradient {
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
+  }
+
+  html.webview-mode .ambient-orb,
+  html.webview-mode .light-ray,
+  html.webview-mode .stream-particle,
+  html.webview-mode .particle {
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* NUCLEAR OPTION: Force GPU acceleration on ALL canvas container children */
+  #hero-canvas-container,
+  #hero-canvas-container *,
+  #hero-canvas-container *::before,
+  #hero-canvas-container *::after {
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* RESEARCH-BASED FIX: overflow:hidden triggers WebView rendering bugs */
+  @media (max-width: 768px) {
+    .gradient-mesh,
+    .particles-container,
+    .mobile-ambient-orbs,
+    .mobile-light-rays,
+    .mobile-particle-streams,
+    .mobile-particle-connections {
+      overflow: visible !important;
+    }
+  }
+</style>

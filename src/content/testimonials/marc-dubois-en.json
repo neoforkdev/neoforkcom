@@ -1,0 +1,11 @@
+{
+  "name": "M.D.",
+  "role": "CTO",
+  "company": "Tech Company",
+  "avatar": "/avatars/marc-dubois.svg",
+  "lang": "en",
+  "quote": "Their audit found a ton of stuff we were paying for but not using. Cut our AWS bill in half and apps run better now.",
+  "rating": 5,
+  "featured": true,
+  "order": 2
+}

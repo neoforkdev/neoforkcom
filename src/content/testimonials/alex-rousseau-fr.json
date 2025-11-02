@@ -1,0 +1,11 @@
+{
+  "name": "A.R.",
+  "role": "VP Engineering",
+  "company": "Scale-up Fintech",
+  "avatar": "/avatars/alex-rousseau.svg",
+  "lang": "fr",
+  "quote": "Migration Kubernetes nickel. Coûts divisés par 2 et on scale sans problème maintenant. Vraiment content du résultat.",
+  "rating": 5,
+  "featured": true,
+  "order": 5
+}

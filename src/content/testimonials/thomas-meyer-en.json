@@ -1,0 +1,11 @@
+{
+  "name": "T.M.",
+  "role": "Engineering Manager",
+  "company": "FinTech Startup",
+  "avatar": "/avatars/thomas-meyer.svg",
+  "lang": "en",
+  "quote": "Migration felt risky but they planned it carefully. Zero downtime and went smoother than expected.",
+  "rating": 5,
+  "featured": false,
+  "order": 4
+}

@@ -1,0 +1,64 @@
+---
+title: "Zero-Downtime Kubernetes Migration"
+client: "FinTech Startup"
+industry: "Financial Services"
+lang: "en"
+problem: "The client's legacy monolith on bare metal servers was causing deployment bottlenecks, unpredictable scaling, and compliance headaches."
+approach: "We executed a phased migration to Kubernetes using feature flags, blue-green deployments, and comprehensive observability to ensure zero disruption."
+impact: "We achieved 99.99% uptime during the entire migration, reduced deployment time from 4 hours to 8 minutes, and cut infrastructure costs by 40%."
+metrics:
+  - label: Uptime During Migration
+    value: 99.99%
+    change: +0.5%
+  - label: Deployment Time
+    value: 8min
+    change: -97%
+  - label: Infrastructure Cost
+    value: -40%
+    change: down
+  - label: Time to Scale
+    value: 30s
+    change: -95%
+technologies:
+  - Kubernetes
+  - Istio
+  - Terraform
+  - ArgoCD
+  - Prometheus
+  - Grafana
+services:
+  - DevOps
+  - Cloud Architecture
+duration: 12 weeks
+teamSize: 3 engineers
+publishedAt: 2024-02-20
+featured: true
+image: /case-studies/fintech-migration.jpg
+imageAlt: Kubernetes architecture diagram
+---
+
+## The Challenge
+
+Our client's legacy monolith was a bottleneck. Deployments required maintenance windows, scaling was manual and slow, and meeting compliance requirements was a constant struggle.
+
+## Our Approach
+
+We designed a phased migration strategy that prioritized safety and learning:
+
+1. **Containerization**: Wrapped the monolith in Docker with zero code changes
+2. **Kubernetes Foundation**: Built a production-grade cluster with GitOps workflows
+3. **Strangler Pattern**: Gradually extracted microservices behind an API gateway
+4. **Observability First**: Instrumented everything before touching production
+5. **Chaos Engineering**: Validated resilience with controlled failure injection
+
+## The Impact
+
+- **Zero downtime** during the entire migration
+- Deployment frequency increased from weekly to 20+ times per day
+- Auto-scaling now handles traffic spikes seamlessly
+- SOC2 compliance automated with policy-as-code
+
+## What the Client Said
+
+> "They made the impossible feel inevitable. Every week we hit a milestone we thought was months away."
+> — CTO

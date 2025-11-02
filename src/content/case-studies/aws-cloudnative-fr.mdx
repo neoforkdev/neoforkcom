@@ -1,0 +1,146 @@
+---
+title: "Architecture Cloud-Native sur AWS"
+client: "Plateforme E-commerce Globale"
+industry: "E-commerce"
+lang: "fr"
+problem: "La croissance rapide du client nécessitait une infrastructure évolutive et résiliente capable de gérer 10 fois plus de trafic tout en maintenant des temps de réponse inférieurs à 100ms."
+approach: "Nous avons conçu et implémenté une architecture cloud-native entièrement serverless et multi-régions sur AWS, avec de l'auto-scaling, une tolérance aux pannes et une observabilité complète."
+impact: "Nous avons atteint 99,99% de disponibilité, géré une croissance du trafic de 10x sans problèmes de scaling, et réduit les charges opérationnelles de 70%."
+metrics:
+  - label: Disponibilité Système
+    value: 99,99%
+    change: +1,5%
+  - label: Temps de Réponse (P95)
+    value: 45ms
+    change: -60%
+  - label: Capacité Trafic
+    value: 10x
+    change: croissance gérée
+  - label: Charge Opérationnelle
+    value: -70%
+    change: automatisation
+technologies:
+  - AWS EKS
+  - AWS Lambda
+  - DynamoDB
+  - RDS Aurora
+  - ElastiCache
+  - CloudFront
+  - API Gateway
+  - EventBridge
+  - SQS/SNS
+  - AWS App Mesh
+  - X-Ray
+  - CloudWatch
+services:
+  - Architecture Cloud
+  - DevOps
+  - Sécurité
+duration: 16 semaines
+teamSize: 4 ingénieurs
+publishedAt: 2024-01-28
+featured: true
+---
+
+## Le Défi
+
+Notre client connaissait une croissance explosive. Leur architecture monolithique s'effondrait sous la charge :
+
+- **Problèmes de Scaling**: Le scaling manuel ne suivait pas les pics de trafic
+- **Point de Défaillance Unique**: Aucune redondance multi-régions
+- **Dégradation des Performances**: Temps de réponse supérieurs à 200ms aux heures de pointe
+- **Charge Opérationnelle**: L'équipe passait 80% du temps sur l'infrastructure, pas les fonctionnalités
+- **Inefficacité des Coûts**: Ressources sur-provisionnées tournant 24h/24
+
+Ils avaient besoin d'une architecture cloud-native moderne pouvant scaler automatiquement et échouer gracieusement.
+
+## Notre Approche
+
+Nous avons conçu une architecture cloud-native complète exploitant les services managés AWS :
+
+### Fondation d'Architecture
+- **Multi-Région Active-Active**: Primaire en us-east-1, secondaire en eu-west-1
+- **Microservices sur EKS**: Services conteneurisés avec orchestration Kubernetes
+- **Fonctions Serverless**: AWS Lambda pour charges de travail événementielles
+- **API Gateway**: APIs GraphQL et REST managées avec throttling
+- **Service Mesh**: AWS App Mesh pour communication service-à-service
+
+### Couche de Données
+- **Aurora Global Database**: PostgreSQL multi-régions avec basculement &lt;1s
+- **DynamoDB**: NoSQL pour opérations clé-valeur haut débit
+- **ElastiCache Redis**: Couche de cache distribué pour lectures &lt;10ms
+- **S3**: Stockage objets avec réplication inter-régions
+- **Data Lake**: Pipeline analytique avec Athena et Glue
+
+### Architecture Événementielle
+- **EventBridge**: Routage d'événements entre microservices
+- **SQS/SNS**: Files de messages fiables et pub/sub
+- **Lambda Triggers**: Traitement d'événements serverless
+- **Dead Letter Queues**: Retry automatique et gestion des échecs
+
+### Edge & CDN
+- **CloudFront**: CDN global avec cache edge
+- **Lambda@Edge**: Contenu dynamique à la périphérie
+- **WAF**: Protection DDoS et limitation de débit
+- **Route53**: DNS avec routage basé sur la latence
+
+### Stratégie d'Auto-Scaling
+- **Horizontal Pod Autoscaler**: Scaling de pods basé CPU/mémoire
+- **Cluster Autoscaler**: Provisionnement automatique de groupes de nœuds
+- **Target Tracking**: Auto-scaling base de données et cache
+- **Predictive Scaling**: Planification de capacité basée ML
+
+### Observabilité & Monitoring
+- **CloudWatch**: Logs et métriques centralisés
+- **X-Ray**: Traçage distribué entre services
+- **Dashboards Personnalisés**: Métriques business et techniques
+- **Alertes Automatisées**: Intégration PagerDuty avec runbooks
+- **Monitoring des Coûts**: Suivi des dépenses en temps réel par service
+
+### CI/CD & GitOps
+- **GitHub Actions**: Pipelines de build et test automatisés
+- **ArgoCD**: Déploiement GitOps vers clusters EKS
+- **Déploiements Blue-Green**: Releases sans interruption
+- **Canary Releases**: Transition progressive du trafic avec rollback automatique
+- **IaC avec Terraform**: Toute l'infrastructure versionnée et auditable
+
+### Sécurité & Conformité
+- **Isolation VPC**: Sous-réseaux privés avec passerelles NAT
+- **IAM Roles**: Accès au moindre privilège avec comptes de service
+- **Secrets Manager**: Secrets chiffrés avec rotation
+- **Chiffrement**: Chiffrement au repos et en transit partout
+- **Security Hub**: Résultats de sécurité centralisés et vérifications de conformité
+- **GuardDuty**: Détection et surveillance des menaces
+
+## L'Impact
+
+**Fiabilité**: 99,99% de disponibilité atteinte
+- Basculement multi-régions testé et validé
+- Zéro incident client en 6 mois
+- Récupération automatique de tous les scénarios de panne
+
+**Performance**: Amélioration de 60% des temps de réponse
+- Latence P95 réduite de 120ms à 45ms
+- Cache edge livrant du contenu en &lt;20ms globalement
+- Requêtes base de données optimisées avec réplicas en lecture
+
+**Scalabilité**: Géré une croissance du trafic de 10x sans accroc
+- Auto-scaling de 10 à 500+ pods pendant les pics
+- Aucune intervention manuelle requise
+- Performance constante sous charge
+
+**Efficacité Opérationnelle**: Réduction de 70% de la charge opérationnelle
+- Déploiements automatisés (50+ par jour)
+- Infrastructure auto-réparante
+- Développeurs concentrés sur les fonctionnalités, pas l'infrastructure
+
+**Optimisation des Coûts**: Architecture dimensionnée correctement
+- Modèle serverless pay-per-use
+- Auto-scaling évite le sur-provisionnement
+- Capacité réservée pour charges prévisibles
+- 30% d'économies vs architecture précédente
+
+## Ce Que Le Client Dit
+
+> "Neofork a transformé notre infrastructure d'un fardeau en avantage concurrentiel. Nous sommes passés de la lutte contre les problèmes de scaling à la gestion confiante du trafic Black Friday sans transpirer. L'architecture qu'ils ont construite est de classe mondiale."
+> — VP Ingénierie

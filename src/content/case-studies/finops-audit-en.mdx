@@ -1,0 +1,190 @@
+---
+title: "FinOps Audit: $420K Saved Annually"
+client: "Fast-Growing Tech Company"
+industry: "Cloud Infrastructure"
+lang: "en"
+problem: "The client's AWS bill was growing 40% month-over-month with no visibility into spending, hidden costs in data transfer, and inefficient compute resources."
+approach: "We conducted a comprehensive FinOps audit analyzing all AWS services, implemented VPC Gateway Endpoints, migrated to Graviton processors, optimized data transfer patterns, and established cost governance frameworks."
+impact: "We reduced monthly AWS spend by 52% ($35K/month), eliminated $18K/month in data transfer costs, and improved performance by 30% through Graviton migration."
+metrics:
+  - label: "Monthly Cost Reduction"
+    value: "-52%"
+    change: "$35K saved/month"
+  - label: "Data Transfer Savings"
+    value: "-87%"
+    change: "$18K saved/month"
+  - label: "Compute Efficiency"
+    value: "+30%"
+    change: "Graviton migration"
+  - label: "Annual Savings"
+    value: "$420K"
+    change: "projected"
+technologies:
+  - "AWS Cost Explorer"
+  - "VPC Gateway Endpoints"
+  - "AWS Graviton"
+  - "CloudWatch"
+  - "AWS Compute Optimizer"
+  - "Cost Allocation Tags"
+  - "AWS Budgets"
+  - "Savings Plans"
+services:
+  - "FinOps"
+  - "Cloud Architecture"
+duration: "6 weeks"
+teamSize: "2 engineers"
+publishedAt: 2024-02-10
+featured: true
+---
+
+## The Challenge
+
+Our client's AWS bill was spiraling out of control. Their engineering team was shipping fast, but costs were growing faster:
+
+- **Runaway Costs**: Monthly bill increased from $25K to $67K in 6 months
+- **No Visibility**: Couldn't identify which services or teams were driving costs
+- **Data Transfer Costs**: $21K/month in mysterious data transfer charges
+- **Over-Provisioned Compute**: EC2 instances running at 15% CPU utilization
+- **No Governance**: No budgets, alerts, or cost accountability
+
+They needed a comprehensive FinOps audit to understand and optimize their cloud spending.
+
+## Our Approach
+
+We conducted a deep-dive FinOps audit across their entire AWS environment:
+
+### Phase 1: Cost Discovery & Analysis (Week 1-2)
+
+**Cost Visibility Implementation**
+- Enabled Cost Allocation Tags across all resources
+- Created custom Cost Explorer dashboards by service, team, and environment
+- Analyzed 6 months of billing data to identify trends
+- Built cost forecasting models for budgeting
+
+**Key Findings**
+- **Data Transfer**: $21K/month in inter-AZ and S3 data transfer
+- **Compute Waste**: 40% of EC2/RDS instances under-utilized (&lt;20% CPU)
+- **Storage Inefficiency**: 15TB of old snapshots and unattached volumes
+- **No Reserved Capacity**: 100% on-demand pricing for predictable workloads
+- **Zombie Resources**: $4K/month in resources from deleted projects
+
+### Phase 2: Quick Wins Implementation (Week 2-3)
+
+**VPC Gateway Endpoints for S3 & DynamoDB**
+- Deployed Gateway Endpoints in all VPCs
+- Eliminated NAT Gateway charges for S3/DynamoDB traffic
+- **Savings**: $18K/month in data transfer costs
+
+Before:
+```
+VPC → NAT Gateway → Internet Gateway → S3
+Cost: $0.045/GB + $0.045/GB NAT = $0.09/GB
+Monthly: ~200TB = $18,000
+```
+
+After:
+```
+VPC → Gateway Endpoint → S3
+Cost: $0/GB (free)
+Monthly: ~200TB = $0
+```
+
+**Storage Cleanup**
+- Deleted 12TB of old EBS snapshots
+- Removed 3TB of unattached EBS volumes
+- Implemented S3 Lifecycle policies (Intelligent-Tiering, Glacier)
+- **Savings**: $2.4K/month
+
+**Zombie Resource Elimination**
+- Identified and terminated unused EC2 instances, RDS databases, and load balancers
+- Deleted test/staging resources left running
+- **Savings**: $4K/month
+
+### Phase 3: Architectural Optimization (Week 3-5)
+
+**Graviton Migration Strategy**
+- Analyzed compute workloads for Graviton compatibility
+- Migrated containerized workloads to Graviton-based ECS/EKS
+- Migrated RDS databases to Graviton instances
+- Benchmarked performance (30% improvement in throughput)
+
+**Graviton Results**:
+- **40% cost reduction** for same-sized instances
+- **30% better performance** (more instructions per cycle)
+- Migrated services:
+  - 15 EC2 instances (m5 → m7g)
+  - 8 RDS instances (r5 → r7g)
+  - EKS node groups (c5 → c7g)
+- **Savings**: $8.5K/month
+
+**Right-Sizing Compute**
+- Used AWS Compute Optimizer recommendations
+- Downsized over-provisioned EC2 (m5.2xlarge → m7g.xlarge)
+- Scaled RDS instances based on CloudWatch metrics
+- Enabled auto-scaling for variable workloads
+- **Savings**: $6K/month
+
+**Data Transfer Optimization**
+- Moved inter-region replication to S3 Transfer Acceleration
+- Implemented CloudFront for static assets (edge caching)
+- Consolidated multi-region resources to reduce cross-region traffic
+- Used VPC Peering instead of Transit Gateway where possible
+- **Additional Savings**: $3K/month
+
+### Phase 4: Commitment-Based Discounts (Week 5-6)
+
+**Savings Plans & Reserved Instances**
+- Analyzed usage patterns for steady-state workloads
+- Purchased Compute Savings Plans (1-year, partial upfront)
+- Reserved RDS instances for production databases
+- **Savings**: $7K/month (vs on-demand)
+
+**Cost Governance Implementation**
+- Set up AWS Budgets with email alerts at 80%, 90%, 100%
+- Created team-level budget accountability
+- Implemented cost allocation tags policy for new resources
+- Established monthly FinOps review meetings
+- Built automated cost reporting dashboards
+
+## The Impact
+
+**Total Monthly Savings: $48K (52% reduction)**
+- Data Transfer Optimization: $18K (VPC endpoints)
+- Graviton Migration: $8.5K (compute efficiency)
+- Right-Sizing: $6K (eliminating waste)
+- Storage Optimization: $2.4K (cleanup + lifecycle)
+- Zombie Resources: $4K (unused resources)
+- Data Transfer Optimization: $3K (architecture changes)
+- Savings Plans: $7K (commitment discounts)
+
+**Performance Improvements**
+- 30% better application performance with Graviton
+- Reduced latency for S3 access (no NAT overhead)
+- Faster RDS query performance with right-sized instances
+
+**Operational Benefits**
+- 100% cost visibility by team and service
+- Automated budget alerts prevent overspend
+- Monthly cost reviews create cost-aware culture
+- Forecasting enables accurate budgeting
+
+**Projected Annual Savings: $576K**
+
+**Cost Governance Established**
+- All resources tagged with team, environment, project
+- Teams have monthly budgets and accountability
+- Automated cost anomaly detection
+- Continuous right-sizing recommendations
+
+## What the Client Said
+
+> "We thought we had a cloud cost problem. Neofork showed us we had a FinOps gap. In 6 weeks, they cut our AWS bill in half, made our applications faster with Graviton, and gave us the tools to stay in control. The VPC Gateway Endpoint change alone paid for the entire engagement."
+> — CFO
+
+## Key Learnings
+
+1. **VPC Gateway Endpoints are free money** - Eliminating NAT Gateway costs for S3/DynamoDB is always worth it
+2. **Graviton delivers real value** - 40% cost savings + better performance is a no-brainer
+3. **Visibility drives accountability** - Teams optimize when they see their costs
+4. **Right-sizing is continuous** - Workloads change, regular review is essential
+5. **Quick wins build momentum** - Start with easy wins to fund bigger optimizations

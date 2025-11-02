@@ -1,0 +1,112 @@
+---
+title: "Kubernetes en production sur Hetzner"
+client: "Startup SaaS Européenne"
+industry: "SaaS"
+lang: "fr"
+problem: "Le client avait besoin d'une infrastructure Kubernetes économique avec des pratiques de niveau entreprise, mais sans le prix élevé d'AWS ou GCP."
+approach: "Nous avons conçu et déployé un cluster Kubernetes hautement disponible et entièrement automatisé sur Hetzner Cloud, avec des workflows GitOps, un durcissement de la sécurité et un monitoring complet."
+impact: "Nous avons atteint 99,95% de disponibilité, réduit les coûts cloud de 65% par rapport à AWS, et implémenté des pratiques de sécurité qui dépassent les standards de l'industrie."
+metrics:
+  - label: Réduction Coûts Infrastructure
+    value: -65%
+    change: vs équivalent AWS
+  - label: Disponibilité Cluster
+    value: 99,95%
+    change: SLA production
+  - label: Fréquence Déploiement
+    value: 50+/jour
+    change: entièrement automatisé
+  - label: Temps de Récupération
+    value: "&lt;2min"
+    change: basculement automatisé
+technologies:
+  - Kubernetes
+  - Hetzner Cloud
+  - Terraform
+  - ArgoCD
+  - Cilium
+  - Cert-Manager
+  - Prometheus
+  - Loki
+  - Velero
+services:
+  - DevOps
+  - Architecture Cloud
+  - Sécurité
+duration: 8 semaines
+teamSize: 2 ingénieurs
+publishedAt: 2024-03-15
+featured: true
+---
+
+## Le Défi
+
+Notre client voulait une infrastructure Kubernetes de niveau entreprise mais devait contrôler les coûts. Les fournisseurs cloud traditionnels auraient coûté 3x plus pour leur charge de travail. Ils avaient besoin de :
+
+- **Haute Disponibilité**: Redondance multi-zones avec basculement automatique
+- **Sécurité Renforcée**: Benchmarks CIS, politiques réseau, gestion des secrets
+- **Workflows GitOps**: Tout en code, auditable, reproductible
+- **Efficacité Coûts**: Respecter leur budget sans compromettre la qualité
+
+## Notre Approche
+
+Nous avons construit une plateforme Kubernetes prête pour la production sur Hetzner Cloud en suivant les meilleures pratiques cloud-native :
+
+### Couche Infrastructure
+- **Terraform IaC**: Provisionnement de cluster entièrement automatisé avec contrôle de version
+- **HA Multi-zones**: Plan de contrôle distribué entre zones de disponibilité
+- **Réseau Privé**: VPC isolé avec règles de pare-feu strictes
+- **Load Balancing**: Équilibreurs de charge cloud pour l'ingress avec basculement automatique
+
+### Meilleures Pratiques Kubernetes
+- **CNI avec Cilium**: Politiques réseau, observabilité et sécurité
+- **GitOps avec ArgoCD**: Déploiement d'applications déclaratif et synchronisé
+- **Cert-Manager**: Gestion automatisée des certificats TLS avec Let's Encrypt
+- **Pod Security Standards**: Politiques restreintes appliquées à tout le cluster
+- **Quotas de Ressources**: Isolation des namespaces avec limites CPU/mémoire
+
+### Sécurité Renforcée
+- **RBAC**: Contrôle d'accès au moindre privilège pour tous les utilisateurs et services
+- **Gestion des Secrets**: External Secrets Operator avec HashiCorp Vault
+- **Scan d'Images**: Scanning Trivy dans le pipeline CI/CD
+- **Politiques Réseau**: Réseau zéro-trust entre charges de travail
+- **Logs d'Audit**: Piste d'audit complète pour la conformité
+
+### Stack d'Observabilité
+- **Prometheus & Grafana**: Métriques, alertes et tableaux de bord
+- **Loki**: Journalisation centralisée avec rétention long terme
+- **OpenTelemetry**: Traçage distribué pour microservices
+- **Monitoring Uptime**: Surveillance externe avec intégration PagerDuty
+
+### Reprise après Sinistre
+- **Velero**: Sauvegardes automatisées quotidiennes vers stockage compatible S3
+- **Snapshots ETCD**: Sauvegardes chiffrées du plan de contrôle
+- **Runbooks**: Procédures de récupération documentées
+- **Tests DR**: Exercices de reprise après sinistre trimestriels
+
+## L'Impact
+
+**Économies de Coûts**: Réduction de 65% par rapport à une infrastructure AWS équivalente
+- Prix compétitifs d'Hetzner sans compromettre les capacités
+- Instances dimensionnées selon les modèles d'utilisation réels
+- Capacité réservée pour les charges de travail prévisibles
+
+**Fiabilité**: 99,95% de disponibilité atteinte en 6 mois
+- Vérifications de santé automatisées et auto-réparation
+- Redondance multi-zones avec basculement automatique
+- Zéro incident de temps d'arrêt non planifié
+
+**Vélocité Développeurs**: De l'idée à la production en minutes
+- GitOps permet les déploiements en libre-service
+- Environnements de prévisualisation pour chaque PR
+- Rollback en secondes avec ArgoCD
+
+**Posture de Sécurité**: Dépasse les standards de l'industrie
+- Passe les benchmarks CIS Kubernetes
+- Scan automatisé des vulnérabilités
+- Logs d'audit prêts pour la conformité
+
+## Ce Que Le Client Dit
+
+> "Nous avions besoin de Kubernetes d'entreprise sans le prix d'entreprise. Neofork a livré une plateforme plus robuste que ce que nous avions sur AWS, à une fraction du coût. L'expertise de l'équipe en meilleures pratiques Kubernetes était inestimable."
+> — Responsable Ingénierie

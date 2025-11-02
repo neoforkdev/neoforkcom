@@ -1,0 +1,120 @@
+---
+/**
+ * SEO Component
+ * Handles meta tags, OpenGraph, Twitter cards, and structured data
+ */
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  canonical?: string;
+  type?: 'website' | 'article' | 'profile';
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  tags?: string[];
+  lang?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = '/og-image.jpg',
+  imageAlt = 'Neofork - DevOps & Cloud Infrastructure Agency',
+  canonical,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  author = 'Neofork',
+  tags = [],
+  lang = 'en',
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString() || 'https://neofork.com';
+const canonicalURL = canonical || new URL(Astro.url.pathname, siteUrl).href;
+const imageURL = new URL(image, siteUrl).href;
+
+// Structured data for Organization
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Neofork',
+  url: siteUrl,
+  logo: `${siteUrl}logo.png`,
+  description: 'DevOps, Cloud Architecture, and SRE consulting agency',
+  sameAs: [
+    'https://github.com/neofork',
+    'https://linkedin.com/company/neofork',
+    'https://twitter.com/neofork',
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'Sales',
+    email: 'contact@neofork.com',
+  },
+};
+
+// Structured data for Article (if applicable)
+const articleSchema = type === 'article' && publishedTime ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  image: imageURL,
+  datePublished: publishedTime,
+  dateModified: modifiedTime || publishedTime,
+  author: {
+    '@type': 'Person',
+    name: author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Neofork',
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}logo.png`,
+    },
+  },
+} : null;
+---
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageURL} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+<meta property="og:site_name" content="Neofork" />
+
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+{author && <meta property="article:author" content={author} />}
+{tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageURL} />
+<meta name="twitter:image:alt" content={imageAlt} />
+<meta name="twitter:creator" content="@neofork" />
+
+<!-- Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+{articleSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+)}

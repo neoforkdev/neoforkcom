@@ -1,0 +1,186 @@
+---
+/**
+ * Logo Rail Component
+ * Infinite scrolling logo carousel with parallax effect
+ */
+
+interface Props {
+  logos: Array<{ name: string; src: string | null; isPlaceholder?: boolean }>;
+  class?: string;
+}
+
+const { logos, class: className = '' } = Astro.props;
+---
+
+<div class:list={['logo-rail', className]}>
+  <div class="logo-rail-track">
+    <!-- First set -->
+    <div class="logo-rail-group">
+      {logos.map((logo) => (
+        <div class="logo-item">
+          {logo.isPlaceholder ? (
+            <div class="logo-placeholder">
+              <div class="placeholder-text">Why not you?</div>
+              <div class="placeholder-subtext">We're just getting started</div>
+            </div>
+          ) : (
+            <img
+              src={logo.src}
+              alt={`${logo.name} logo`}
+              loading="lazy"
+              class="logo-image"
+            />
+          )}
+        </div>
+      ))}
+    </div>
+    <!-- Duplicate set for seamless loop -->
+    <div class="logo-rail-group">
+      {logos.map((logo) => (
+        <div class="logo-item">
+          {logo.isPlaceholder ? (
+            <div class="logo-placeholder">
+              <div class="placeholder-text">Why not you?</div>
+              <div class="placeholder-subtext">We're just getting started</div>
+            </div>
+          ) : (
+            <img
+              src={logo.src}
+              alt={`${logo.name} logo`}
+              loading="lazy"
+              class="logo-image"
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .logo-rail {
+    overflow: hidden;
+    position: relative;
+    padding: 3rem 0;
+    width: 100%;
+  }
+
+  .logo-rail::before,
+  .logo-rail::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .logo-rail::before {
+    left: 0;
+    background: linear-gradient(to right, #0A0A0B, transparent);
+  }
+
+  .logo-rail::after {
+    right: 0;
+    background: linear-gradient(to left, #0A0A0B, transparent);
+  }
+
+  .logo-rail-track {
+    display: flex;
+    width: fit-content;
+    animation: infiniteScroll 30s linear infinite;
+    will-change: transform;
+  }
+
+  .logo-rail:hover .logo-rail-track {
+    animation-play-state: paused;
+  }
+
+  .logo-rail-group {
+    display: flex;
+    gap: 4rem;
+    padding-right: 4rem;
+  }
+
+  @keyframes infiniteScroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .logo-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    height: 60px;
+  }
+
+  .logo-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    opacity: 0.5;
+    filter: grayscale(100%);
+    transition: all 0.3s ease;
+  }
+
+  .logo-item:hover .logo-image {
+    opacity: 1;
+    filter: grayscale(0%);
+    transform: scale(1.1);
+  }
+
+  /* Placeholder styling */
+  .logo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 20px;
+    border: 1.5px dashed rgba(148, 163, 184, 0.3);
+    border-radius: 8px;
+    min-width: 180px;
+    transition: all 0.3s ease;
+  }
+
+  .placeholder-text {
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(148, 163, 184, 0.7);
+    transition: color 0.3s ease;
+  }
+
+  .placeholder-subtext {
+    font-size: 0.7rem;
+    color: rgba(148, 163, 184, 0.4);
+    font-style: italic;
+    transition: color 0.3s ease;
+  }
+
+  .logo-item:hover .logo-placeholder {
+    border-color: rgba(34, 211, 238, 0.5);
+    background: rgba(34, 211, 238, 0.05);
+  }
+
+  .logo-item:hover .placeholder-text {
+    color: rgba(34, 211, 238, 0.9);
+  }
+
+  .logo-item:hover .placeholder-subtext {
+    color: rgba(34, 211, 238, 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-rail-track {
+      animation: none !important;
+    }
+  }
+</style>

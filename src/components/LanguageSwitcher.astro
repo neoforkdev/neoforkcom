@@ -1,0 +1,49 @@
+---
+import { getLangFromUrl } from '@/i18n/utils';
+import { languages } from '@/i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const currentPath = Astro.url.pathname;
+
+// Get the path without the language prefix
+const pathWithoutLang = currentPath.replace(/^\/(en|fr)/, '') || '/';
+---
+
+<div class="language-switcher">
+  {Object.entries(languages).map(([code, name]) => (
+    <a
+      href={code === 'en' ? pathWithoutLang : `/${code}${pathWithoutLang}`}
+      class:list={['lang-link', { active: lang === code }]}
+      aria-label={`Switch to ${name}`}
+    >
+      {code.toUpperCase()}
+    </a>
+  ))}
+</div>
+
+<style>
+  .language-switcher {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .lang-link {
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    color: #6b7280;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .lang-link:hover {
+    color: #111827;
+    background-color: #f3f4f6;
+  }
+
+  .lang-link.active {
+    color: #fff;
+    background-color: #111827;
+  }
+</style>

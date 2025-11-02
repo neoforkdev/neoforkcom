@@ -1,0 +1,582 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getLangFromUrl, useTranslations, getBasePath } from '@/i18n/utils';
+import Hero3DCanvas from '@/components/Hero3DCanvas.astro';
+import CTAButton from '@/components/CTAButton.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import Metric from '@/components/Metric.astro';
+import Testimonial from '@/components/Testimonial.astro';
+import LogoRail from '@/components/LogoRail.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import { getCollection } from 'astro:content';
+import '@/styles/index-hero.css';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const basePath = getBasePath(lang);
+
+// Fetch content
+const services = (await getCollection('services', ({ data }) => data.lang === lang))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+
+const testimonials = (await getCollection('testimonials', ({ data }) => data.lang === lang && data.featured))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const caseStudies = (await getCollection('case-studies', ({ data }) => data.lang === lang && data.featured))
+  .slice(0, 2);
+
+// Client logos
+const clientLogos = [
+  { name: 'EDF', src: '/logos/edf.svg' },
+  { name: 'Ingenico', src: '/logos/ingenico.svg' },
+  { name: 'CEA', src: '/logos/cea.svg' },
+  { name: 'You?', src: null, isPlaceholder: true },
+];
+
+// FAQ Data
+const faqItems = [
+  {
+    question: lang === 'en' ? 'How do you select engineers for client missions?' : 'Comment sélectionnez-vous les ingénieurs pour les missions clients?',
+    answer: lang === 'en'
+      ? 'Every engineer goes through technical assessments, client project simulations, and culture-fit interviews. We only work with senior practitioners who have built and operated production systems at scale.'
+      : 'Chaque ingénieur passe par des évaluations techniques, des simulations de projets clients et des entretiens de fit culturel. Nous ne travaillons qu\'avec des praticiens seniors qui ont construit et exploité des systèmes de production à grande échelle.',
+  },
+  {
+    question: lang === 'en' ? 'What is your typical engagement model?' : 'Quel est votre modèle d\'engagement typique?',
+    answer: lang === 'en'
+      ? 'We offer three models: (1) Embedded Engineer (3-12 months), (2) Squad Augmentation (ongoing), and (3) Project-Based (6-16 weeks). Most clients start with a single engineer and scale from there.'
+      : 'Nous proposons trois modèles: (1) Ingénieur Embarqué (3-12 mois), (2) Renfort d\'Équipe (continu), et (3) Mission Projet (6-16 semaines). La plupart des clients commencent avec un seul ingénieur et évoluent ensuite.',
+  },
+  {
+    question: lang === 'en' ? 'Do you provide training and knowledge transfer?' : 'Proposez-vous de la formation et du transfert de connaissances?',
+    answer: lang === 'en'
+      ? 'Absolutely. We believe in building capabilities, not dependencies. Every engagement includes pair programming, documentation, and knowledge-sharing sessions to upskill your internal team.'
+      : 'Absolument. Nous croyons en la construction de capacités, pas de dépendances. Chaque mission inclut du pair programming, de la documentation et des sessions de partage de connaissances pour renforcer votre équipe interne.',
+  },
+  {
+    question: lang === 'en' ? 'What technologies do you specialize in?' : 'Dans quelles technologies êtes-vous spécialisés?',
+    answer: lang === 'en'
+      ? 'Kubernetes, Docker, Terraform, AWS/GCP/Azure, GitHub Actions, ArgoCD, Prometheus, Grafana, PostgreSQL, Redis, Go, Python, Node.js. We focus on cloud-native, infrastructure-as-code, and observability-first architectures.'
+      : 'Kubernetes, Docker, Terraform, AWS/GCP/Azure, GitHub Actions, ArgoCD, Prometheus, Grafana, PostgreSQL, Redis, Go, Python, Node.js. Nous nous concentrons sur les architectures cloud-native, infrastructure-as-code et observabilité d\'abord.',
+  },
+  {
+    question: lang === 'en' ? 'How quickly can you staff a mission?' : 'À quelle vitesse pouvez-vous doter une mission?',
+    answer: lang === 'en'
+      ? 'For embedded engineers, we typically match you within 7-10 days. For full squads, expect 2-3 weeks for initial ramp-up, including discovery and onboarding.'
+      : 'Pour les ingénieurs embarqués, nous vous mettons généralement en relation en 7-10 jours. Pour les équipes complètes, comptez 2-3 semaines pour la montée en puissance initiale, y compris la découverte et l\'intégration.',
+  },
+];
+---
+
+<Layout
+  title={lang === 'en' ? 'Home' : 'Accueil'}
+  description={t('hero.description')}
+>
+  <!-- Hero Section - Living Code Editor Interface -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <Hero3DCanvas />
+
+    <!-- Scanlines overlay for tech feel -->
+    <div class="scanlines"></div>
+
+    <div class="container mx-auto px-6 py-32 relative z-10">
+      <div class="max-w-5xl mx-auto">
+        <!-- Code Editor Chrome -->
+        <div class="hero-editor-container">
+          <!-- Editor Tabs -->
+          <div class="editor-tabs">
+            <div class="tab active" data-tab="mission">
+              <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              <span>mission.md</span>
+              <button class="tab-close">×</button>
+            </div>
+            <div class="tab" data-tab="config">
+              <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                <polyline points="13 2 13 9 20 9"></polyline>
+                <line x1="9" y1="13" x2="15" y2="13"></line>
+                <line x1="9" y1="17" x2="15" y2="17"></line>
+              </svg>
+              <span>config.yaml</span>
+            </div>
+            <div class="tab" data-tab="deploy">
+              <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+              </svg>
+              <span>deploy.sh</span>
+            </div>
+            <div class="tab-add">+</div>
+          </div>
+
+          <!-- Editor Content -->
+          <div class="editor-content">
+            <!-- Line numbers -->
+            <div class="line-numbers">
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+              <span>4</span>
+              <span>5</span>
+              <span>6</span>
+              <span>7</span>
+              <span>8</span>
+              <span>9</span>
+              <span>10</span>
+              <span>11</span>
+              <span>12</span>
+              <span>13</span>
+              <span>14</span>
+              <span>15</span>
+            </div>
+
+            <!-- Tab Content: mission.md -->
+            <div class="hero-code tab-content active" data-content="mission">
+              <!-- Category Badge (Mobile Only) -->
+              <div class="category-badge">
+                <svg class="badge-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span>DevOps & Cloud Experts</span>
+              </div>
+
+              <h1 class="code-heading">
+                <span class="hash">#</span> {t('hero.title')}
+                <br />
+                <span class="gradient-text-code">{t('hero.subtitle')}</span><span class="cursor">_</span>
+              </h1>
+
+              <p class="code-description" set:html={t('hero.description')} />
+
+              <div class="terminal-prompt">
+                <span class="prompt-symbol">$</span>
+                <span class="prompt-text">./start-transformation</span>
+              </div>
+
+              <div class="code-actions">
+                <a href="https://cal.com/sofianedjerbi+dylan-tamborrino-ctfwil/dynamic?user=sofianedjerbi%2Bdylan-tamborrino-ctfwil&overlayCalendar=true&layout=week_view" target="_blank" rel="noopener noreferrer" class="terminal-button primary">
+                  <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                  <span>{t('hero.cta.primary')}</span>
+                </a>
+                <a href="mailto:contact@neofork.com" class="terminal-button secondary">
+                  <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <span>{t('hero.cta.secondary')}</span>
+                </a>
+              </div>
+
+              <!-- Trust Indicator (Mobile Only) -->
+              <div class="trust-indicator">
+                <svg class="trust-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>99.9% uptime • 50+ projects delivered</span>
+              </div>
+            </div>
+
+            <!-- Tab Content: config.yaml -->
+            <div class="hero-code tab-content" data-content="config">
+              <div class="yaml-content">
+                <div class="yaml-line">
+                  <span class="yaml-comment"># Your infrastructure transformation</span>
+                </div>
+                <div class="yaml-line">
+                  <span class="yaml-key">before</span><span class="yaml-punct">:</span>
+                </div>
+                <div class="yaml-line yaml-indent-1">
+                  <span class="yaml-key">deployment_time</span><span class="yaml-punct">:</span> <span class="yaml-string">hours</span>
+                </div>
+                <div class="yaml-line yaml-indent-1">
+                  <span class="yaml-key">incidents</span><span class="yaml-punct">:</span> <span class="yaml-string">weekly</span>
+                </div>
+                <div class="yaml-line yaml-indent-1">
+                  <span class="yaml-key">scaling</span><span class="yaml-punct">:</span> <span class="yaml-string">manual</span>
+                </div>
+                <div class="yaml-line"></div>
+                <div class="yaml-line">
+                  <span class="yaml-key">with_neofork</span><span class="yaml-punct">:</span>
+                </div>
+                <div class="yaml-line yaml-indent-1">
+                  <span class="yaml-key">deployment_time</span><span class="yaml-punct">:</span> <span class="yaml-string">minutes</span><span class="yaml-comment"> # CI/CD automated</span>
+                </div>
+                <div class="yaml-line yaml-indent-1">
+                  <span class="yaml-key">uptime</span><span class="yaml-punct">:</span> <span class="yaml-number">99.9</span><span class="yaml-comment">% # Production-grade SRE</span>
+                </div>
+                <div class="yaml-line yaml-indent-1">
+                  <span class="yaml-key">scaling</span><span class="yaml-punct">:</span> <span class="yaml-string">auto</span><span class="yaml-comment"> # Kubernetes + observability</span>
+                </div>
+                <div class="yaml-line"></div>
+                <div class="yaml-line">
+                  <span class="yaml-key">result</span><span class="yaml-punct">:</span> <span class="yaml-string">Ship faster, sleep better</span><span class="cursor">_</span>
+                </div>
+              </div>
+
+              <div class="terminal-prompt">
+                <span class="prompt-symbol">$</span>
+                <span class="prompt-text">./configure-infrastructure</span>
+              </div>
+
+              <div class="code-actions">
+                <a href="https://cal.com/sofianedjerbi+dylan-tamborrino-ctfwil/dynamic?user=sofianedjerbi%2Bdylan-tamborrino-ctfwil&overlayCalendar=true&layout=week_view" target="_blank" rel="noopener noreferrer" class="terminal-button primary">
+                  <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                  <span>{t('hero.cta.primary')}</span>
+                </a>
+                <a href="mailto:contact@neofork.com" class="terminal-button secondary">
+                  <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <span>{t('hero.cta.secondary')}</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Tab Content: deploy.sh -->
+            <div class="hero-code tab-content" data-content="deploy">
+              <div class="bash-content">
+                <div class="bash-line">
+                  <span class="bash-comment">#!/bin/bash</span>
+                </div>
+                <div class="bash-line">
+                  <span class="bash-comment"># A typical Friday afternoon deployment</span>
+                </div>
+                <div class="bash-line"></div>
+                <div class="bash-line">
+                  <span class="bash-keyword">echo</span> <span class="bash-string">"Running tests..."</span> && npm test
+                </div>
+                <div class="bash-line">
+                  <span class="bash-keyword">echo</span> <span class="bash-string">"Building image..."</span> && docker build -t app:v2.0
+                </div>
+                <div class="bash-line"></div>
+                <div class="bash-line">
+                  <span class="bash-comment"># Zero-downtime deployment</span>
+                </div>
+                <div class="bash-line">
+                  <span class="bash-keyword">kubectl</span> set image deployment/app app=app:v2.0
+                </div>
+                <div class="bash-line">
+                  <span class="bash-keyword">kubectl</span> rollout status deployment/app
+                </div>
+                <div class="bash-line"></div>
+                <div class="bash-line">
+                  <span class="bash-comment"># Health check passed ✓</span>
+                </div>
+                <div class="bash-line">
+                  <span class="bash-keyword">echo</span> <span class="bash-string">"Deployed. Time for weekend."</span><span class="cursor">_</span>
+                </div>
+              </div>
+
+              <div class="terminal-prompt">
+                <span class="prompt-symbol">$</span>
+                <span class="prompt-text">./execute deployment</span>
+              </div>
+
+              <div class="code-actions">
+                <a href="https://cal.com/sofianedjerbi+dylan-tamborrino-ctfwil/dynamic?user=sofianedjerbi%2Bdylan-tamborrino-ctfwil&overlayCalendar=true&layout=week_view" target="_blank" rel="noopener noreferrer" class="terminal-button primary">
+                  <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                  <span>{t('hero.cta.primary')}</span>
+                </a>
+                <a href="mailto:contact@neofork.com" class="terminal-button secondary">
+                  <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <span>{t('hero.cta.secondary')}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Bar -->
+          <div class="editor-status-bar">
+            <div class="status-left">
+              <span class="status-item">
+                <svg class="status-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                Ready
+              </span>
+              <span class="status-item">
+                <span class="status-dot status-green"></span> Production
+              </span>
+              <span class="status-item">UTF-8</span>
+            </div>
+            <div class="status-right">
+              <span class="status-item">Ln 3, Col 42</span>
+              <span class="status-item">DevOps</span>
+              <span class="status-item">
+                <svg class="status-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                99.9% Uptime
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <svg class="w-6 h-6 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="py-20 border-t border-border-subtle">
+    <div class="container mx-auto px-6">
+      <p class="text-center text-text-muted mb-12 uppercase tracking-wider text-sm">
+        {t('social.clients')}
+      </p>
+      <LogoRail logos={clientLogos} />
+    </div>
+  </section>
+
+  <!-- Metrics Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <Metric value="50" suffix="+" label={t('social.projects')} />
+        <Metric value="25" suffix="+" label={t('social.engineers')} />
+        <Metric value="99.9" suffix="%" label={t('social.uptime')} />
+        <Metric value="10" suffix="x" label={lang === 'en' ? 'Faster deployments' : 'Déploiements plus rapides'} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 bg-dark-elevated">
+    <div class="container mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-display font-display font-bold mb-4">
+          {t('services.title')}
+        </h2>
+        <p class="text-xl text-text-secondary">
+          {t('services.subtitle')}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        {services.map((service) => {
+          let iconSvg = '';
+          if (service.data.icon === 'rocket') {
+            iconSvg = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>';
+          } else if (service.data.icon === 'cloud') {
+            iconSvg = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>';
+          } else if (service.data.icon === 'dollar') {
+            iconSvg = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>';
+          } else if (service.data.icon === 'shield') {
+            iconSvg = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>';
+          } else {
+            iconSvg = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v6m0 6v6m5.2-15.8l-4.2 4.2m-2 2l-4.2 4.2M23 12h-6m-6 0H1m20.8 5.2l-4.2-4.2m-2-2l-4.2-4.2"></path></svg>';
+          }
+          return (
+            <ServiceCard
+              title={service.data.title}
+              description={service.data.description}
+              icon={iconSvg}
+              deliverables={service.data.deliverables}
+              theme={service.data.theme}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies Section -->
+  {caseStudies.length > 0 && (
+    <section id="case-studies" class="py-20">
+      <div class="container mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <h2 class="text-display font-display font-bold mb-4">
+            {t('cases.title')}
+          </h2>
+          <p class="text-xl text-text-secondary">
+            {t('cases.subtitle')}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {caseStudies.map((caseStudy) => (
+            <article class="glass-card p-8 hover:scale-[1.02] transition-transform duration-300">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="case-study-icon">
+                  {caseStudy.data.industry === 'Financial Services' ? (
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="12" y1="1" x2="12" y2="23"></line>
+                      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                  ) : (
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                  )}
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold mb-1">{caseStudy.data.title}</h3>
+                  <p class="text-text-secondary">{caseStudy.data.client} · {caseStudy.data.industry}</p>
+                </div>
+              </div>
+
+              <p class="text-text-secondary mb-6 leading-relaxed">
+                {caseStudy.data.impact}
+              </p>
+
+              <div class="grid grid-cols-2 gap-4 mb-6">
+                {caseStudy.data.metrics.slice(0, 2).map((metric: any) => (
+                  <div class="bg-dark-base/50 rounded-lg p-4">
+                    <div class="text-2xl font-bold text-accent-cyan mb-1">{metric.value}</div>
+                    <div class="text-sm text-text-muted">{metric.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <a
+                href={`${basePath}/case-studies/${caseStudy.id}`}
+                class="inline-flex items-center gap-2 text-accent-cyan font-semibold hover:gap-4 transition-all"
+              >
+                <span>{t('cases.readMore')}</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Testimonials Section -->
+  {testimonials.length > 0 && (
+    <section class="py-20 bg-dark-elevated">
+      <div class="container mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <h2 class="text-display font-display font-bold mb-4">
+            {t('testimonials.title')}
+          </h2>
+          <p class="text-xl text-text-secondary">
+            {t('testimonials.subtitle')}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {testimonials.map((testimonial) => (
+            <Testimonial
+              name={testimonial.data.name}
+              role={testimonial.data.role}
+              company={testimonial.data.company}
+              quote={testimonial.data.quote}
+              avatar={testimonial.data.avatar}
+              rating={testimonial.data.rating}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-display font-display font-bold mb-4">
+          {t('faq.title')}
+        </h2>
+        <p class="text-xl text-text-secondary">
+          {t('faq.subtitle')}
+        </p>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <FAQAccordion items={faqItems} />
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-32 bg-gradient-to-br from-dark-elevated via-dark-base to-dark-surface">
+    <div class="container mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-display font-display font-bold mb-6">
+          {t('cta.title')}
+        </h2>
+        <p class="text-xl text-text-secondary mb-12">
+          {t('cta.description')}
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <CTAButton href="https://cal.com/sofianedjerbi+dylan-tamborrino-ctfwil/dynamic?user=sofianedjerbi%2Bdylan-tamborrino-ctfwil&overlayCalendar=true&layout=week_view&date=2025-11-05" size="lg" target="_blank" rel="noopener noreferrer">
+            {t('cta.button')}
+          </CTAButton>
+          <CTAButton href="#case-studies" variant="ghost" size="lg">
+            {lang === 'en' ? 'See our work' : 'Voir notre travail'}
+          </CTAButton>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+
+<script>
+  // Hide scroll indicator after scrolling
+  const scrollIndicator = document.querySelector('.scroll-indicator') as HTMLElement | null;
+  let hasScrolled = false;
+
+  function handleScroll() {
+    if (!hasScrolled && window.scrollY > 100) {
+      hasScrolled = true;
+      if (scrollIndicator) {
+        scrollIndicator.style.opacity = '0';
+        scrollIndicator.style.transition = 'opacity 0.6s ease';
+        setTimeout(() => {
+          scrollIndicator.style.display = 'none';
+        }, 600);
+      }
+    }
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  // Tab switching functionality
+  const tabs = document.querySelectorAll('.tab[data-tab]');
+  const tabContents = document.querySelectorAll('.tab-content[data-content]');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const tabName = tab.getAttribute('data-tab');
+
+      // Remove active class from all tabs
+      tabs.forEach(t => t.classList.remove('active'));
+
+      // Add active class to clicked tab
+      tab.classList.add('active');
+
+      // Hide all tab contents
+      tabContents.forEach(content => content.classList.remove('active'));
+
+      // Show the corresponding content
+      const activeContent = document.querySelector(`.tab-content[data-content="${tabName}"]`);
+      if (activeContent) {
+        activeContent.classList.add('active');
+      }
+    });
+  });
+</script>

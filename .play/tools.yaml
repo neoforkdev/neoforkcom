@@ -1,0 +1,49 @@
+# Tools configuration - available commands and MCP servers
+# Customize these tools based on your project's needs!
+
+tools:
+  commands:
+    # Version control
+    - id: git
+      bin: git
+      args: ["status", "diff", "log", "add", "commit", "branch", "checkout"]
+      args_mode: whitelist
+      timeout: "2m"
+
+    # Build/task runner
+    - id: make
+      bin: make
+      args: ["build", "test", "clean", "install"]
+      args_mode: whitelist
+      timeout: "10m"
+
+    # File utilities
+    - id: cat
+      bin: cat
+      timeout: "10s"
+
+    - id: ls
+      bin: ls
+      args: ["-la", "-l", "-a", "-lh"]
+      args_mode: whitelist
+      timeout: "10s"
+
+    - id: find
+      bin: find
+      args: [".", "-name", "-type", "-maxdepth"]
+      args_mode: whitelist
+      timeout: "30s"
+
+    - id: grep
+      bin: grep
+      args: ["-r", "-i", "-n", "-l"]
+      args_mode: whitelist
+      timeout: "30s"
+
+  # Add language-specific tools as needed (python, node, cargo, go, mvn, etc.)
+  # Add MCP servers here if needed
+  # mcp:
+  #   - id: fs
+  #     transport: stdio
+  #     command: ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/files"]
+  #     calls: ["read_file", "write_file", "list_directory"]

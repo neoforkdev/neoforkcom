@@ -1,0 +1,11 @@
+{
+  "name": "S.L.",
+  "role": "Directrice Technique",
+  "company": "Startup SaaS",
+  "avatar": "/avatars/sophie-laurent.svg",
+  "lang": "fr",
+  "quote": "On est passé d'un déploiement par semaine à plusieurs par jour. Beaucoup moins de stress et l'équipe comprend enfin comment ça marche.",
+  "rating": 5,
+  "featured": true,
+  "order": 2
+}

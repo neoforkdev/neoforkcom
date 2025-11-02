@@ -1,0 +1,11 @@
+{
+  "name": "S.C.",
+  "role": "VP Engineering",
+  "company": "SaaS Startup",
+  "avatar": "/avatars/sarah-chen.svg",
+  "lang": "en",
+  "quote": "We went from weekly deployments to multiple times a day. Way fewer incidents and the team actually understands what's happening now.",
+  "rating": 5,
+  "featured": true,
+  "order": 1
+}

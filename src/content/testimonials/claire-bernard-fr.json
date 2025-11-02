@@ -1,0 +1,11 @@
+{
+  "name": "C.B.",
+  "role": "Architecte Cloud",
+  "company": "Plateforme E-commerce",
+  "avatar": "/avatars/claire-bernard.svg",
+  "lang": "fr",
+  "quote": "Infra AWS multi-régions solide pour notre croissance. Beaucoup plus de trafic maintenant et ça tient bien.",
+  "rating": 5,
+  "featured": false,
+  "order": 4
+}

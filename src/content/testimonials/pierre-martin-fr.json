@@ -1,0 +1,11 @@
+{
+  "name": "P.M.",
+  "role": "Responsable Infrastructure",
+  "company": "Entreprise Tech",
+  "avatar": "/avatars/pierre-martin.svg",
+  "lang": "fr",
+  "quote": "Leur audit a trouvé plein de trucs qu'on payait pour rien. Facture AWS réduite de moitié et en bonus tout marche mieux.",
+  "rating": 5,
+  "featured": true,
+  "order": 3
+}

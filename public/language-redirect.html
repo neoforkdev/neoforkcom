@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <script>
+    // Detect browser language and redirect
+    const userLang = navigator.language || navigator.userLanguage;
+    const lang = userLang.toLowerCase();
+
+    // If French, redirect to /fr/
+    if (lang.startsWith('fr')) {
+      window.location.replace('/fr/');
+    } else {
+      // Default to English (root)
+      window.location.replace('/index.html');
+    }
+  </script>
+</head>
+<body>
+  <p>Redirecting...</p>
+</body>
+</html>
